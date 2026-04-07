@@ -1,0 +1,1850 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Formação Microsoft Planner — SquadHub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Fira Sans', 'sans-serif'],
+            body: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              900: '#1A0F42',
+              800: '#2D1B6B',
+              700: '#3D2690',
+              600: '#5535B8',
+              500: '#6B46D4',
+              400: '#8C6FE0',
+              200: '#C8BAEF',
+              100: '#E4DCFA',
+              50:  '#F3F0FD',
+            },
+            neutral: {
+              white: '#FFFFFF',
+              100: '#F5F4F8',
+              200: '#E8E6F0',
+              400: '#9D97B8',
+              600: '#5E5880',
+            }
+          },
+        }
+      }
+    }
+  </script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', sans-serif; font-weight: 300; background: #FFFFFF; color: #1A0F42; margin: 0; }
+
+    /* ── Animations ── */
+    @keyframes fadeBlurUp {
+      from { opacity: 0; filter: blur(12px); transform: translateY(16px); }
+      to   { opacity: 1; filter: blur(0px);  transform: translateY(0); }
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+    @keyframes badgePop {
+      0%   { opacity: 0; transform: scale(0.88) translateY(8px); }
+      70%  { transform: scale(1.03) translateY(-2px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    @keyframes glowPulse {
+      0%, 100% { opacity: 0.55; }
+      50%       { opacity: 0.85; }
+    }
+    @keyframes shimmer {
+      0%   { background-position: -200% center; }
+      100% { background-position:  200% center; }
+    }
+    @keyframes floatOrb {
+      0%, 100% { transform: translateY(0px) scale(1); }
+      50%       { transform: translateY(-20px) scale(1.04); }
+    }
+
+    .hero-badge    { animation: badgePop    0.7s cubic-bezier(0.34,1.56,0.64,1) 0.1s both; }
+    .hero-h1       { animation: fadeBlurUp  1s cubic-bezier(0.22,1,0.36,1) 0.35s both; }
+    .hero-sub      { animation: fadeBlurUp  1s cubic-bezier(0.22,1,0.36,1) 0.6s  both; }
+    .hero-cta      { animation: fadeUp      0.8s cubic-bezier(0.22,1,0.36,1) 0.85s both; }
+    .hero-social   { animation: fadeIn      0.8s ease 1.1s both; }
+    .hero-glow     { animation: glowPulse   4s ease-in-out infinite; }
+    .float-orb     { animation: floatOrb    7s ease-in-out infinite; }
+    .float-orb-2   { animation: floatOrb    9s ease-in-out 1.5s infinite; }
+
+    /* Nav scroll transition */
+    .nav-glass { transition: background 0.3s ease, backdrop-filter 0.3s ease, border-color 0.3s ease; }
+
+    /* Gradient text */
+    .gradient-text {
+      background: linear-gradient(135deg, #8C6FE0 0%, #C8BAEF 50%, #6B46D4 100%);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: shimmer 4s linear infinite;
+    }
+
+    /* CTA Button primary */
+    .btn-primary {
+      background: #3D2690;
+      color: #FFFFFF;
+      font-family: 'Fira Sans', sans-serif;
+      font-weight: 800;
+      font-size: 14px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      border-radius: 999px;
+      padding: 14px 32px;
+      border: none;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+      box-shadow: 0 4px 24px rgba(61,38,144,0.35);
+      display: inline-block;
+      text-decoration: none;
+    }
+    .btn-primary:hover {
+      background: #2D1B6B;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 32px rgba(61,38,144,0.5);
+    }
+    .btn-primary:active { transform: translateY(0); }
+
+    /* CTA Button secondary */
+    .btn-secondary {
+      background: #E4DCFA;
+      color: #3D2690;
+      font-family: 'Fira Sans', sans-serif;
+      font-weight: 800;
+      font-size: 14px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      border-radius: 999px;
+      padding: 14px 32px;
+      border: none;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.15s ease;
+      display: inline-block;
+      text-decoration: none;
+    }
+    .btn-secondary:hover { background: #C8BAEF; transform: translateY(-2px); }
+
+    /* Section headings */
+    h1,h2,h3 { font-family: 'Fira Sans', sans-serif; font-weight: 800; }
+    .tag-label {
+      font-family: 'Inter', sans-serif;
+      font-weight: 400;
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #8C6FE0;
+    }
+
+    /* Feature card */
+    .feature-card {
+      background: #F5F4F8;
+      border: 1px solid #E8E6F0;
+      border-radius: 16px;
+      padding: 28px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    .feature-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 40px rgba(61,38,144,0.1);
+      border-color: #C8BAEF;
+    }
+    .profile-card {
+      background: #FFFFFF;
+      border: 1px solid #E8E6F0;
+      border-radius: 20px;
+      padding: 32px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .profile-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 48px rgba(61,38,144,0.12);
+    }
+
+    /* Dark section */
+    .section-dark {
+      background: #2D1B6B;
+      color: #FFFFFF;
+    }
+    .section-dark .tag-label { color: #C8BAEF; }
+
+    /* Divider */
+    .divider { border: none; border-top: 1px solid #E8E6F0; margin: 0; }
+    .divider-dark { border: none; border-top: 1px solid rgba(255,255,255,0.12); margin: 0; }
+
+    /* Number stat */
+    .stat-number {
+      font-family: 'Fira Sans', sans-serif;
+      font-weight: 800;
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      color: #C8BAEF;
+      line-height: 1;
+    }
+
+    /* FAQ item */
+    details > summary { list-style: none; cursor: pointer; }
+    details > summary::-webkit-details-marker { display: none; }
+    details[open] summary .faq-chevron { transform: rotate(180deg); }
+    .faq-chevron { transition: transform 0.2s ease; flex-shrink:0; }
+    .faq-content { overflow: hidden; }
+    details:not([open]) .faq-content { display: none; }
+    /* FAQ grid layout */
+    .faq-grid { display: grid; grid-template-columns: 1fr; gap: 32px; }
+    .faq-desktop-contact { display: none; }
+    @media (min-width: 768px) {
+      .faq-grid { grid-template-columns: 2fr 3fr; gap: 48px; }
+      .faq-desktop-contact { display: block; }
+      .faq-mobile-contact { display: none; }
+    }
+
+    /* Price strikethrough */
+    .price-old { text-decoration: line-through; color: #9D97B8; }
+
+    /* Guarantee badge */
+    .guarantee-ring {
+      width: 120px; height: 120px;
+      border-radius: 50%;
+      border: 3px solid #C8BAEF;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      background: rgba(196,186,239,0.1);
+    }
+
+    /* Scroll indicator */
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50%       { transform: translateY(6px); }
+    }
+    .scroll-bounce { animation: bounce 2s ease-in-out infinite; }
+
+    /* Noise texture overlay */
+    .noise-overlay {
+      position: absolute; inset: 0; pointer-events: none; z-index: 1;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      background-size: 256px 256px;
+    }
+
+    /* Radial glow */
+    .radial-glow {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      pointer-events: none;
+    }
+
+    /* Mobile menu */
+    #mobile-menu { transition: opacity 0.2s ease, transform 0.2s ease; }
+    #mobile-menu.hidden { opacity: 0; transform: translateY(-8px); pointer-events: none; }
+    #mobile-menu.open  { opacity: 1; transform: translateY(0); pointer-events: auto; }
+
+    /* Testimonial animated carousel */
+    .testi-img-slot {
+      position: absolute;
+      inset: 0;
+      border-radius: 24px;
+      overflow: hidden;
+      transition: opacity 0.5s ease, transform 0.5s ease;
+      transform-origin: bottom center;
+    }
+    .testi-img-slot img { width:100%;height:100%;object-fit:cover;user-select:none;pointer-events:none; }
+    .testi-text-panel { transition: opacity 0.3s ease, transform 0.3s ease; }
+    .testi-nav-btn {
+      width:40px;height:40px;border-radius:50%;border:none;cursor:pointer;
+      background:#EDE9F9;display:flex;align-items:center;justify-content:center;
+      transition:background 0.2s;flex-shrink:0;
+    }
+    .testi-nav-btn:hover { background:#D8D0F5; }
+
+    /* Integration pill */
+    .integration-pill {
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 12px;
+      padding: 20px 24px;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+    .integration-pill:hover {
+      background: rgba(255,255,255,0.12);
+      border-color: rgba(200,186,239,0.4);
+    }
+
+    /* Content card for formação */
+    .content-card {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 16px;
+      padding: 28px;
+      transition: background 0.2s, border-color 0.2s;
+    }
+    .content-card:hover {
+      background: rgba(255,255,255,0.09);
+      border-color: rgba(200,186,239,0.35);
+    }
+
+    /* Checklist items */
+    .check-item::before {
+      content: '';
+      display: inline-block;
+      width: 20px; height: 20px;
+      border-radius: 50%;
+      background: #3D2690;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='white'%3E%3Cpath fill-rule='evenodd' d='M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z' clip-rule='evenodd'/%3E%3C/svg%3E");
+      flex-shrink: 0;
+    }
+  </style>
+</head>
+<body>
+
+<!-- ════════════════════════════════════════════
+     NAVIGATION
+════════════════════════════════════════════ -->
+<header id="nav" class="fixed top-0 left-0 right-0 z-50">
+  <nav class="nav-glass mx-4 mt-3 rounded-2xl px-6 py-3 flex items-center justify-between" id="navbar"
+       style="background: rgba(26,15,66,0.0); border: 1px solid rgba(255,255,255,0);">
+    <!-- Logo -->
+    <a href="#" class="flex items-center gap-2 flex-shrink-0">
+      <img src="brand_assets/Logo_SH.png" alt="SquadHub" class="h-7 w-auto" />
+    </a>
+
+    <!-- Desktop links -->
+    <ul class="hidden md:flex items-center gap-8">
+      <li><a href="#formacao" class="text-white/70 hover:text-white text-sm font-body transition-colors duration-150" style="font-weight:300;">A Formação</a></li>
+      <li><a href="#squadhub" class="text-white/70 hover:text-white text-sm font-body transition-colors duration-150" style="font-weight:300;">Sobre</a></li>
+      <li><a href="#depoimentos" class="text-white/70 hover:text-white text-sm font-body transition-colors duration-150" style="font-weight:300;">Depoimentos</a></li>
+      <li><a href="#preco" class="text-white/70 hover:text-white text-sm font-body transition-colors duration-150" style="font-weight:300;">Preço</a></li>
+    </ul>
+
+    <!-- CTA nav -->
+    <a href="#preco" class="hidden md:inline-block btn-primary" style="padding: 10px 22px; font-size: 12px;">Quero me inscrever</a>
+
+    <!-- Mobile burger -->
+    <button onclick="toggleMenu()" class="md:hidden text-white p-1" aria-label="Menu">
+      <svg id="burger-icon" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+      </svg>
+    </button>
+  </nav>
+
+  <!-- Mobile menu -->
+  <div id="mobile-menu" class="hidden mx-4 mt-1 rounded-2xl overflow-hidden"
+       style="background: #1A0F42; border: 1px solid rgba(255,255,255,0.12);">
+    <ul class="flex flex-col p-4 gap-1">
+      <li><a href="#formacao" onclick="closeMenu()" class="block py-3 px-4 rounded-xl text-white/80 hover:text-white hover:bg-white/8 text-sm transition-colors" style="font-weight:300;">A Formação</a></li>
+      <li><a href="#squadhub" onclick="closeMenu()" class="block py-3 px-4 rounded-xl text-white/80 hover:text-white hover:bg-white/8 text-sm transition-colors" style="font-weight:300;">Sobre</a></li>
+      <li><a href="#depoimentos" onclick="closeMenu()" class="block py-3 px-4 rounded-xl text-white/80 hover:text-white hover:bg-white/8 text-sm transition-colors" style="font-weight:300;">Depoimentos</a></li>
+      <li><a href="#preco" onclick="closeMenu()" class="block py-3 px-4 rounded-xl text-white/80 hover:text-white hover:bg-white/8 text-sm transition-colors" style="font-weight:300;">Preço</a></li>
+      <li class="pt-2"><a href="#preco" onclick="closeMenu()" class="btn-primary block text-center">Quero me inscrever</a></li>
+    </ul>
+  </div>
+</header>
+
+<!-- ════════════════════════════════════════════
+     HERO SECTION
+════════════════════════════════════════════ -->
+<section id="hero" class="relative overflow-hidden" style="background: #1A0F42; min-height: 100vh; display: flex; flex-direction: column; justify-content: center;">
+
+  <!-- Noise texture -->
+  <div class="noise-overlay"></div>
+
+  <!-- Radial glow orbs -->
+  <div class="radial-glow float-orb" style="width:600px; height:600px; top:-100px; left:-150px; background:rgba(61,38,144,0.45);"></div>
+  <div class="radial-glow float-orb-2 hero-glow" style="width:500px; height:500px; bottom:-80px; right:-100px; background:rgba(107,70,212,0.35);"></div>
+  <div class="radial-glow" style="width:300px; height:300px; top:40%; left:50%; transform:translate(-50%,-50%); background:rgba(140,111,224,0.2); filter:blur(60px);"></div>
+
+  <!-- Grid pattern -->
+  <div class="absolute inset-0 z-0" style="
+    background-image:
+      linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+    background-size: 60px 60px;
+  "></div>
+
+  <!-- Content -->
+  <div class="relative z-10 max-w-5xl mx-auto px-6 pt-32 pb-24 text-center">
+
+    <!-- Badge -->
+    <div class="hero-badge inline-flex items-center gap-2 mb-8"
+         style="background:rgba(255,255,255,0.07); border:1px solid rgba(200,186,239,0.25); border-radius:999px; padding:8px 18px;">
+      <span style="width:6px;height:6px;border-radius:50%;background:#8C6FE0;display:inline-block;"></span>
+      <span style="font-family:'Inter',sans-serif; font-weight:300; font-size:13px; color:#C8BAEF; letter-spacing:0.02em;">
+        A ferramenta de gestão que está redefinindo como equipes trabalham no mundo inteiro.
+      </span>
+    </div>
+
+    <!-- H1 -->
+    <h1 class="hero-h1 text-white mb-6"
+        style="font-size:clamp(2.2rem,5.5vw,4.5rem); line-height:1.1; letter-spacing:-0.02em; max-width:820px; margin-left:auto; margin-right:auto;">
+      O Microsoft Planner faz muito mais do que a maioria das pessoas
+      <span class="gradient-text"> imagina.</span>
+    </h1>
+
+    <!-- Subheadline -->
+    <p class="hero-sub mx-auto mb-10" style="font-size:clamp(1rem,2vw,1.2rem); line-height:1.7; color:rgba(255,255,255,0.65); max-width:620px; font-weight:300;">
+      Aprenda a usar do zero ao avançado e leve seu time a um nível de organização que a maioria das empresas ainda não chegou.
+    </p>
+
+    <!-- CTAs -->
+    <div class="hero-cta flex flex-col sm:flex-row items-center justify-center gap-4">
+      <a href="#preco" class="btn-primary" style="font-size:14px; padding:16px 36px;">
+        → QUERO DOMINAR O PLANNER AGORA
+      </a>
+    </div>
+
+    <!-- Social proof -->
+    <p class="hero-social mt-8" style="font-size:13px; color:rgba(255,255,255,0.4); font-weight:300;">
+      +30.000 alunos formados · Microsoft 365 · Certificado de conclusão
+    </p>
+  </div>
+
+  <!-- Scroll indicator -->
+  <div class="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 scroll-bounce">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.3)" stroke-width="2">
+      <polyline points="6 9 12 15 18 9"/>
+    </svg>
+  </div>
+</section>
+
+
+<!-- ════════════════════════════════════════════
+     VIDEO EXPAND
+════════════════════════════════════════════ -->
+<div id="vex-wrapper" style="height:210vh;position:relative;">
+  <div id="vex-sticky" style="position:sticky;top:0;height:100vh;overflow:hidden;background:#0D0826;">
+
+    <!-- Background gradient (fades out as video expands) -->
+    <div id="vex-bg" style="position:absolute;inset:0;background:radial-gradient(ellipse at 55% 45%,#3D2690 0%,#1A0F42 65%);z-index:1;pointer-events:none;"></div>
+
+    <!-- Video container (grows from center) -->
+    <div id="vex-media" style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);z-index:10;border-radius:16px;overflow:hidden;box-shadow:0 8px 80px rgba(0,0,0,0.7);will-change:width,height,border-radius;">
+      <video id="vex-video" src="Microsoft_Planner_Animation.mp4" autoplay muted loop playsinline style="width:100%;height:100%;object-fit:cover;display:block;"></video>
+      <div id="vex-overlay" style="position:absolute;inset:0;background:rgba(0,0,0,0.5);pointer-events:none;transition:none;"></div>
+
+      <!-- Custom controls (appear on hover) -->
+      <div id="vex-controls" style="
+        position:absolute;bottom:14px;right:14px;
+        display:flex;gap:8px;align-items:center;
+        opacity:0;transition:opacity 0.2s ease;
+        z-index:20;pointer-events:auto;">
+
+        <!-- Play / Pause -->
+        <button id="vex-btn-play" onclick="vexTogglePlay()" title="Play / Pause" style="
+          width:36px;height:36px;border-radius:50%;border:none;cursor:pointer;
+          background:rgba(255,255,255,0.15);backdrop-filter:blur(8px);
+          display:flex;align-items:center;justify-content:center;
+          transition:background 0.15s ease;">
+          <!-- Pause icon (shown when playing) -->
+          <svg id="vex-icon-pause" width="14" height="14" viewBox="0 0 24 24" fill="white"><rect x="5" y="4" width="4" height="16" rx="1"/><rect x="15" y="4" width="4" height="16" rx="1"/></svg>
+          <!-- Play icon (shown when paused) -->
+          <svg id="vex-icon-play" width="14" height="14" viewBox="0 0 24 24" fill="white" style="display:none;margin-left:2px;"><polygon points="5,3 19,12 5,21"/></svg>
+        </button>
+
+        <!-- Mute / Unmute -->
+        <button id="vex-btn-mute" onclick="vexToggleMute()" title="Mudo / Som" style="
+          width:36px;height:36px;border-radius:50%;border:none;cursor:pointer;
+          background:rgba(255,255,255,0.15);backdrop-filter:blur(8px);
+          display:flex;align-items:center;justify-content:center;
+          transition:background 0.15s ease;">
+          <!-- Muted icon (shown when muted) -->
+          <svg id="vex-icon-muted" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+          <!-- Sound icon (shown when unmuted) -->
+          <svg id="vex-icon-sound" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" style="display:none;"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+        </button>
+
+      </div>
+    </div>
+
+    <style>
+      #vex-btn-play:hover, #vex-btn-mute:hover { background: rgba(255,255,255,0.28) !important; }
+    </style>
+
+    <script>
+      var _vexPlaying = true;
+      var _vexMuted   = true;
+
+      function vexTogglePlay() {
+        var v = document.getElementById('vex-video');
+        if (_vexPlaying) { v.pause(); _vexPlaying = false; }
+        else             { v.play();  _vexPlaying = true;  }
+        document.getElementById('vex-icon-pause').style.display = _vexPlaying ? '' : 'none';
+        document.getElementById('vex-icon-play').style.display  = _vexPlaying ? 'none' : '';
+      }
+
+      function vexToggleMute() {
+        var v = document.getElementById('vex-video');
+        _vexMuted = !_vexMuted;
+        v.muted = _vexMuted;
+        document.getElementById('vex-icon-muted').style.display = _vexMuted ? '' : 'none';
+        document.getElementById('vex-icon-sound').style.display = _vexMuted ? 'none' : '';
+      }
+
+      (function(){
+        var media    = document.getElementById('vex-media');
+        var controls = document.getElementById('vex-controls');
+        if (!media || !controls) return;
+        media.addEventListener('mouseenter', function(){ controls.style.opacity = '1'; });
+        media.addEventListener('mouseleave', function(){ controls.style.opacity = '0'; });
+      })();
+    </script>
+
+    <!-- Title text: "Microsoft" slides left, "Planner" slides right -->
+    <div style="position:absolute;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;gap:20px;pointer-events:none;">
+      <span id="vex-word1" style="font-size:clamp(2rem,5vw,4rem);font-weight:800;color:#C8BAEF;font-family:'Fira Sans',sans-serif;white-space:nowrap;will-change:transform;">Microsoft</span>
+      <span id="vex-word2" style="font-size:clamp(2rem,5vw,4rem);font-weight:800;color:#C8BAEF;font-family:'Fira Sans',sans-serif;white-space:nowrap;will-change:transform;">Planner</span>
+    </div>
+
+    <!-- Scroll hint -->
+    <div id="vex-hint" style="position:absolute;bottom:28px;left:50%;transform:translateX(-50%);z-index:30;display:flex;flex-direction:column;align-items:center;gap:6px;pointer-events:none;">
+      <span style="font-size:11px;color:rgba(200,186,239,0.5);letter-spacing:0.12em;font-weight:300;font-family:'Fira Sans',sans-serif;">ROLE PARA VER</span>
+      <div class="scroll-bounce">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="rgba(200,186,239,0.4)" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+    </div>
+
+  </div>
+</div>
+<script>
+(function(){
+  var wrapper = document.getElementById('vex-wrapper');
+  if (!wrapper) return;
+  var bg      = document.getElementById('vex-bg');
+  var media   = document.getElementById('vex-media');
+  var overlay = document.getElementById('vex-overlay');
+  var word1   = document.getElementById('vex-word1');
+  var word2   = document.getElementById('vex-word2');
+  var hint    = document.getElementById('vex-hint');
+
+  function update() {
+    var scrolled = -wrapper.getBoundingClientRect().top;
+    var range    = wrapper.offsetHeight - window.innerHeight;
+    var p        = Math.max(0, Math.min(1, scrolled / range));
+
+    var mob = window.innerWidth < 768;
+    var w = Math.min(300 + p * (mob ? 650 : 1250), window.innerWidth  * 0.99);
+    var h = Math.min(400 + p * (mob ? 200 : 400),  window.innerHeight * 0.97);
+
+    media.style.width        = w + 'px';
+    media.style.height       = h + 'px';
+    media.style.borderRadius = Math.max(0, 16 * (1 - p * 1.6)) + 'px';
+
+    bg.style.opacity      = 1 - p;
+    overlay.style.opacity = Math.max(0, 0.5 - p * 0.3);
+
+    var tx = p * (mob ? 180 : 150);
+    word1.style.transform = 'translateX(-' + tx + 'vw)';
+    word2.style.transform = 'translateX('  + tx + 'vw)';
+
+    hint.style.opacity = Math.max(0, 1 - p * 6);
+  }
+
+  window.addEventListener('scroll', update, { passive: true });
+  window.addEventListener('resize', update);
+  update();
+})();
+</script>
+
+
+<!-- ════════════════════════════════════════════
+     O QUE O PLANNER É CAPAZ DE FAZER
+════════════════════════════════════════════ -->
+<section class="py-24 px-6" style="background:#FFFFFF;">
+  <div class="max-w-6xl mx-auto">
+
+    <div class="mb-16 max-w-3xl">
+      <p class="tag-label mb-4">Revelação</p>
+      <h2 style="font-size:clamp(1.8rem,4vw,3rem); line-height:1.15; letter-spacing:-0.02em; color:#1A0F42;">
+        Se você acha que o Planner é só um quadro Kanban, você ainda não viu metade do que ele faz.
+      </h2>
+      <p class="mt-5" style="font-size:1.05rem; line-height:1.75; color:#5E5880; font-weight:300; max-width:640px;">
+        A Microsoft transformou o Planner em uma plataforma completa de gestão de trabalho — com inteligência artificial, visualizações profissionais e integração nativa com cada ferramenta do Microsoft 365.
+        <br/><br/>
+        O problema é que a maioria das pessoas nunca vai fundo.
+      </p>
+    </div>
+
+    <p class="tag-label mb-8">Isso tudo existe dentro do Planner. Você usa?</p>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+
+      <!-- Cards de funcionalidades -->
+      <div class="feature-card">
+        <div class="mb-4" style="width:40px;height:40px;background:#E4DCFA;border-radius:10px;display:flex;align-items:center;justify-content:center;">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#3D2690" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+        </div>
+        <h3 style="font-size:15px; font-weight:800; color:#1A0F42; margin-bottom:8px;">Visualizações múltiplas para cada contexto</h3>
+        <p style="font-size:13px; color:#5E5880; line-height:1.6; font-weight:300;">Quadro Kanban, Lista, Calendário, Gráficos de progresso e Linha do Tempo (Gantt) — tudo no mesmo plano, alternando com um clique.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="mb-4" style="width:40px;height:40px;background:#E4DCFA;border-radius:10px;display:flex;align-items:center;justify-content:center;">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#3D2690" stroke-width="2"><path d="M18 20V10"/><path d="M12 20V4"/><path d="M6 20v-6"/></svg>
+        </div>
+        <h3 style="font-size:15px; font-weight:800; color:#1A0F42; margin-bottom:8px;">Portfólios e relatórios gerenciais</h3>
+        <p style="font-size:13px; color:#5E5880; line-height:1.6; font-weight:300;">Gerencie múltiplos projetos ao mesmo tempo com visão consolidada. Acompanhe a operação em tempo real, sem abrir planilha nenhuma.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="mb-4" style="width:40px;height:40px;background:#E4DCFA;border-radius:10px;display:flex;align-items:center;justify-content:center;">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#3D2690" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        </div>
+        <h3 style="font-size:15px; font-weight:800; color:#1A0F42; margin-bottom:8px;">Metas e Objetivos integrados</h3>
+        <p style="font-size:13px; color:#5E5880; line-height:1.6; font-weight:300;">Conecte cada tarefa a uma meta de negócio. Saiba exatamente se sua equipe avança na direção certa — ou se está só ocupada.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="mb-4" style="width:40px;height:40px;background:#E4DCFA;border-radius:10px;display:flex;align-items:center;justify-content:center;">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#3D2690" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+        </div>
+        <h3 style="font-size:15px; font-weight:800; color:#1A0F42; margin-bottom:8px;">Sprints e Backlog para gestão ágil</h3>
+        <p style="font-size:13px; color:#5E5880; line-height:1.6; font-weight:300;">Monte o backlog, planeje sprints e gerencie ciclos de entrega do jeito que as melhores equipes do mundo fazem.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="mb-4" style="width:40px;height:40px;background:#E4DCFA;border-radius:10px;display:flex;align-items:center;justify-content:center;">
+          <img src="logos/copilot_icon.png" width="22" height="22" style="object-fit:contain;" alt="Copilot">
+        </div>
+        <h3 style="font-size:15px; font-weight:800; color:#1A0F42; margin-bottom:8px;">Copilot com IA dentro do Planner</h3>
+        <p style="font-size:13px; color:#5E5880; line-height:1.6; font-weight:300;">Descreva o projeto e a IA cria o plano, estrutura tarefas, define metas mensuráveis e alerta sobre riscos antes que aconteçam.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="mb-4" style="width:40px;height:40px;background:#E4DCFA;border-radius:10px;display:flex;align-items:center;justify-content:center;">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#3D2690" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        </div>
+        <h3 style="font-size:15px; font-weight:800; color:#1A0F42; margin-bottom:8px;">Integração nativa com Teams, Outlook e Loop</h3>
+        <p style="font-size:13px; color:#5E5880; line-height:1.6; font-weight:300;">Tarefas surgem nas conversas do Teams. E-mails sinalizados viram ações no Planner. Tudo conectado, sem retrabalho.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="mb-4" style="width:40px;height:40px;background:#E4DCFA;border-radius:10px;display:flex;align-items:center;justify-content:center;">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#3D2690" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+        </div>
+        <h3 style="font-size:15px; font-weight:800; color:#1A0F42; margin-bottom:8px;">Campos personalizados e templates por área</h3>
+        <p style="font-size:13px; color:#5E5880; line-height:1.6; font-weight:300;">Marketing, Vendas, TI, RH, Operações — templates prontos e campos que se adaptam ao jeito que cada time trabalha.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="mb-4" style="width:40px;height:40px;background:#E4DCFA;border-radius:10px;display:flex;align-items:center;justify-content:center;">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#3D2690" stroke-width="2"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/></svg>
+        </div>
+        <h3 style="font-size:15px; font-weight:800; color:#1A0F42; margin-bottom:8px;">Automatizações sem código</h3>
+        <p style="font-size:13px; color:#5E5880; line-height:1.6; font-weight:300;">Fluxos que movem tarefas, notificam responsáveis e acionam ações automaticamente — sem precisar de uma única linha de código.</p>
+      </div>
+    </div>
+
+    <div class="mt-12 text-center">
+      <a href="#preco" class="btn-primary">→ QUERO APRENDER DO ZERO AO AVANÇADO</a>
+    </div>
+  </div>
+</section>
+
+
+<!-- ════════════════════════════════════════════
+     PARA QUEM É
+════════════════════════════════════════════ -->
+<section class="py-24 px-6" style="background:#F5F4F8;">
+  <div class="max-w-6xl mx-auto">
+
+    <div class="mb-14 text-center">
+      <p class="tag-label mb-4">Para quem é</p>
+      <h2 style="font-size:clamp(1.8rem,4vw,2.8rem); line-height:1.2; letter-spacing:-0.02em; color:#1A0F42; max-width:680px; margin:0 auto;">
+        Para quem quer parar de improvisar na gestão de tarefas e projetos
+      </h2>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+      <div class="profile-card">
+        <div class="flex items-start gap-4">
+          <div style="width:48px;height:48px;background:#E4DCFA;border-radius:12px;flex-shrink:0;display:flex;align-items:center;justify-content:center;">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#3D2690" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          </div>
+          <div>
+            <h3 style="font-size:17px; font-weight:800; color:#1A0F42; margin-bottom:8px;">Para profissionais que querem mais controle no dia a dia</h3>
+            <p style="font-size:14px; color:#5E5880; line-height:1.65; font-weight:300;">Chega de perder tarefa no e-mail, de não saber o que está atrasado e de depender de planilha para controlar o que cada pessoa está fazendo.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="profile-card">
+        <div class="flex items-start gap-4">
+          <div style="width:48px;height:48px;background:#E4DCFA;border-radius:12px;flex-shrink:0;display:flex;align-items:center;justify-content:center;">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#3D2690" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          </div>
+          <div>
+            <h3 style="font-size:17px; font-weight:800; color:#1A0F42; margin-bottom:8px;">Para gestores que precisam enxergar o todo sem se perder nos detalhes</h3>
+            <p style="font-size:14px; color:#5E5880; line-height:1.65; font-weight:300;">Acompanhe o andamento de projetos, a carga de cada membro e os riscos de prazo — em uma única tela, atualizada em tempo real.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="profile-card">
+        <div class="flex items-start gap-4">
+          <div style="width:48px;height:48px;background:#E4DCFA;border-radius:12px;flex-shrink:0;display:flex;align-items:center;justify-content:center;">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#3D2690" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          </div>
+          <div>
+            <h3 style="font-size:17px; font-weight:800; color:#1A0F42; margin-bottom:8px;">Para líderes que querem engajar o time em torno de metas reais</h3>
+            <p style="font-size:14px; color:#5E5880; line-height:1.65; font-weight:300;">Conecte o trabalho diário de cada pessoa aos objetivos estratégicos da empresa. O Planner deixa claro por que cada tarefa existe.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="profile-card">
+        <div class="flex items-start gap-4">
+          <div style="width:48px;height:48px;background:#E4DCFA;border-radius:12px;flex-shrink:0;display:flex;align-items:center;justify-content:center;">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#3D2690" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13 19.79 19.79 0 0 1 1.61 4.4 2 2 0 0 1 3.6 2.22h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 9.91a16 16 0 0 0 6.08 6.08l.95-.95a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 21.9 17z"/></svg>
+          </div>
+          <div>
+            <h3 style="font-size:17px; font-weight:800; color:#1A0F42; margin-bottom:8px;">Para analistas e coordenadores que querem crescer na carreira</h3>
+            <p style="font-size:14px; color:#5E5880; line-height:1.65; font-weight:300;">Dominar ferramentas avançadas é o que separa profissionais comuns de profissionais requisitados. Quem sabe usar o Planner de verdade é referência.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ════════════════════════════════════════════
+     O QUE VOCÊ VAI SABER FAZER
+════════════════════════════════════════════ -->
+<section class="py-24 px-6" style="background:#F3F0FD;">
+  <div style="max-width:1000px;margin:0 auto;">
+
+    <div class="mb-14">
+      <p class="tag-label mb-4">Resultados concretos</p>
+      <h2 style="font-size:clamp(1.8rem,4vw,2.8rem); line-height:1.2; letter-spacing:-0.02em; color:#1A0F42; max-width:600px;">
+        Depois da Formação, você vai saber fazer isso:
+      </h2>
+    </div>
+
+    <!-- Bento grid -->
+    <div class="bento-grid" style="display:grid;grid-template-columns:repeat(6,1fr);gap:12px;">
+
+      <!-- STAT CARD — col 1-2 -->
+      <div class="bento-card" style="border-radius:20px;background:#1A0F42;padding:32px;display:flex;flex-direction:column;justify-content:center;align-items:center;overflow:hidden;position:relative;min-height:220px;">
+        <div style="position:absolute;inset:0;background:radial-gradient(ellipse at 70% 30%,rgba(107,70,212,0.5) 0%,transparent 65%);pointer-events:none;"></div>
+        <div style="position:relative;display:flex;align-items:center;justify-content:center;height:80px;width:200px;">
+          <svg style="color:rgba(255,255,255,0.08);position:absolute;inset:0;width:100%;height:100%;" viewBox="0 0 254 104" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M112.891 97.7022C140.366 97.0802 171.004 94.6715 201.087 87.5116C210.43 85.2881 219.615 82.6412 228.284 78.2473C232.198 76.3179 235.905 73.9942 239.348 71.3124C241.85 69.2557 243.954 66.7571 245.555 63.9408C249.34 57.3235 248.281 50.5341 242.498 45.6109C239.033 42.7237 235.228 40.2703 231.169 38.3054C219.443 32.7209 207.141 28.4382 194.482 25.534C184.013 23.1927 173.358 21.7755 162.64 21.2989C161.376 21.3512 160.113 21.181 158.908 20.796C158.034 20.399 156.857 19.1682 156.962 18.4535C157.115 17.8927 157.381 17.3689 157.743 16.9139C158.104 16.4588 158.555 16.0821 159.067 15.8066C160.14 15.4683 161.274 15.3733 162.389 15.5286C179.805 15.3566 196.626 18.8373 212.998 24.462C220.978 27.2494 228.798 30.4747 236.423 34.1232C240.476 36.1159 244.202 38.7131 247.474 41.8258C254.342 48.2578 255.745 56.9397 251.841 65.4892C249.793 69.8582 246.736 73.6777 242.921 76.6327C236.224 82.0192 228.522 85.4602 220.502 88.2924C205.017 93.7847 188.964 96.9081 172.738 99.2109C153.442 101.949 133.993 103.478 114.506 103.79C91.1468 104.161 67.9334 102.97 45.1169 97.5831C36.0094 95.5616 27.2626 92.1655 19.1771 87.5116C13.839 84.5746 9.1557 80.5802 5.41318 75.7725C-0.54238 67.7259 -1.13794 59.1763 3.25594 50.2827C5.82447 45.3918 9.29572 41.0315 13.4863 37.4319C24.2989 27.5721 37.0438 20.9681 50.5431 15.7272C68.1451 8.8849 86.4883 5.1395 105.175 2.83669C129.045 0.0992292 153.151 0.134761 177.013 2.94256C197.672 5.23215 218.04 9.01724 237.588 16.3889C240.089 17.3418 242.498 18.5197 244.933 19.6446C246.627 20.4387 247.725 21.6695 246.997 23.615C246.455 25.1105 244.814 25.5605 242.63 24.5811C230.322 18.9961 217.233 16.1904 204.117 13.4376C188.761 10.3438 173.2 8.36665 157.558 7.52174C129.914 5.70776 102.154 8.06792 75.2124 14.5228C60.6177 17.8788 46.5758 23.2977 33.5102 30.6161C26.6595 34.3329 20.4123 39.0673 14.9818 44.658C12.9433 46.8071 11.1336 49.1622 9.58207 51.6855C4.87056 59.5336 5.61172 67.2494 11.9246 73.7608C15.2064 77.0494 18.8775 79.925 22.8564 82.3236C31.6176 87.7101 41.3848 90.5291 51.3902 92.5804C70.6068 96.5773 90.0219 97.7419 112.891 97.7022Z" fill="currentColor"/>
+          </svg>
+          <span style="font-size:3.5rem;font-weight:800;color:#FFFFFF;font-family:'Fira Sans',sans-serif;position:relative;">9</span>
+        </div>
+        <h3 style="font-size:1.4rem;font-weight:800;color:#FFFFFF;font-family:'Fira Sans',sans-serif;text-align:center;margin-top:12px;letter-spacing:-0.02em;">habilidades dominadas</h3>
+        <p style="font-size:13px;color:rgba(255,255,255,0.5);text-align:center;margin-top:6px;font-weight:300;">do básico ao nível consultor</p>
+      </div>
+
+      <!-- CARD 1 — col 3-4 -->
+      <div class="bento-card" style="border-radius:20px;background:#FFFFFF;border:1px solid #E4DCFA;padding:28px;overflow:hidden;position:relative;transition:box-shadow 0.2s ease,transform 0.2s ease;"
+           onmouseover="this.style.boxShadow='0 8px 32px rgba(61,38,144,0.12)';this.style.transform='translateY(-2px)'"
+           onmouseout="this.style.boxShadow='none';this.style.transform='translateY(0)'">
+        <!-- mini kanban visual -->
+        <div style="display:flex;gap:6px;margin-bottom:20px;">
+          <div style="flex:1;background:#F3F0FD;border-radius:8px;padding:8px;">
+            <div style="font-size:9px;font-weight:700;color:#5535B8;margin-bottom:6px;letter-spacing:0.05em;">A FAZER</div>
+            <div style="background:#FFFFFF;border-radius:5px;padding:5px 7px;font-size:9px;color:#5E5880;margin-bottom:4px;border-left:2px solid #8C6FE0;">Definir escopo</div>
+            <div style="background:#FFFFFF;border-radius:5px;padding:5px 7px;font-size:9px;color:#5E5880;border-left:2px solid #8C6FE0;">Alocar time</div>
+          </div>
+          <div style="flex:1;background:#F3F0FD;border-radius:8px;padding:8px;">
+            <div style="font-size:9px;font-weight:700;color:#5535B8;margin-bottom:6px;letter-spacing:0.05em;">EM ANDAMENTO</div>
+            <div style="background:#FFFFFF;border-radius:5px;padding:5px 7px;font-size:9px;color:#5E5880;border-left:2px solid #3D2690;">Levantamento</div>
+          </div>
+          <div style="flex:1;background:#F3F0FD;border-radius:8px;padding:8px;">
+            <div style="font-size:9px;font-weight:700;color:#5535B8;margin-bottom:6px;letter-spacing:0.05em;">CONCLUÍDO</div>
+            <div style="background:#E4DCFA;border-radius:5px;padding:5px 7px;font-size:9px;color:#3D2690;border-left:2px solid #3D2690;">Kickoff ✓</div>
+          </div>
+        </div>
+        <h3 style="font-size:16px;font-weight:800;color:#1A0F42;font-family:'Fira Sans',sans-serif;margin-bottom:6px;">Criar e configurar planos profissionais do zero</h3>
+        <p style="font-size:13px;color:#5E5880;line-height:1.65;font-weight:300;">Planos completos com buckets, tarefas, responsáveis, prazos e prioridades.</p>
+      </div>
+
+      <!-- CARD 2 — col 5-6 -->
+      <div class="bento-card" style="border-radius:20px;background:#FFFFFF;border:1px solid #E4DCFA;padding:28px;overflow:hidden;position:relative;transition:box-shadow 0.2s ease,transform 0.2s ease;"
+           onmouseover="this.style.boxShadow='0 8px 32px rgba(61,38,144,0.12)';this.style.transform='translateY(-2px)'"
+           onmouseout="this.style.boxShadow='none';this.style.transform='translateY(0)'">
+        <!-- checklist visual -->
+        <div style="margin-bottom:20px;display:flex;flex-direction:column;gap:6px;">
+          <div style="display:flex;align-items:center;gap:8px;background:#F3F0FD;border-radius:8px;padding:8px 10px;">
+            <div style="width:16px;height:16px;border-radius:4px;background:#3D2690;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+              <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3.5"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            <span style="font-size:10px;color:#1A0F42;font-weight:500;">Campo: Prioridade Alta</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;background:#F3F0FD;border-radius:8px;padding:8px 10px;">
+            <div style="width:16px;height:16px;border-radius:4px;background:#3D2690;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+              <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3.5"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            <span style="font-size:10px;color:#1A0F42;font-weight:500;">Checklist: 4/6 itens</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;background:#F3F0FD;border-radius:8px;padding:8px 10px;">
+            <div style="width:16px;height:16px;border-radius:4px;background:#E4DCFA;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+            </div>
+            <span style="font-size:10px;color:#9D97B8;font-weight:300;">Histórico de atividades</span>
+          </div>
+        </div>
+        <h3 style="font-size:16px;font-weight:800;color:#1A0F42;font-family:'Fira Sans',sans-serif;margin-bottom:6px;">Personalizar tarefas com nível de detalhe profissional</h3>
+        <p style="font-size:13px;color:#5E5880;line-height:1.65;font-weight:300;">Campos personalizados, descrições ricas, checklists e histórico de atividades.</p>
+      </div>
+
+      <!-- CARD 3 — wide left (prazos) -->
+      <div class="bento-card" style="border-radius:20px;background:#FFFFFF;border:1px solid #E4DCFA;padding:28px;overflow:hidden;position:relative;transition:box-shadow 0.2s ease,transform 0.2s ease;"
+           onmouseover="this.style.boxShadow='0 8px 32px rgba(61,38,144,0.12)';this.style.transform='translateY(-2px)'"
+           onmouseout="this.style.boxShadow='none';this.style.transform='translateY(0)'">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:center;">
+          <div>
+            <h3 style="font-size:16px;font-weight:800;color:#1A0F42;font-family:'Fira Sans',sans-serif;margin-bottom:8px;">Gerenciar prazos sem perder o controle</h3>
+            <p style="font-size:13px;color:#5E5880;line-height:1.65;font-weight:300;">Calendário e Linha do Tempo para identificar riscos com antecedência antes que virem problemas.</p>
+          </div>
+          <!-- Gantt mini visual -->
+          <div style="background:#F3F0FD;border-radius:12px;padding:12px;">
+            <div style="font-size:9px;font-weight:700;color:#5535B8;margin-bottom:8px;letter-spacing:0.05em;">LINHA DO TEMPO</div>
+            <div style="display:flex;flex-direction:column;gap:5px;">
+              <div style="display:flex;align-items:center;gap:6px;">
+                <span style="font-size:8px;color:#9D97B8;width:40px;flex-shrink:0;">Fase 1</span>
+                <div style="height:10px;background:#3D2690;border-radius:3px;width:55%;"></div>
+              </div>
+              <div style="display:flex;align-items:center;gap:6px;">
+                <span style="font-size:8px;color:#9D97B8;width:40px;flex-shrink:0;">Fase 2</span>
+                <div style="height:10px;background:#6B46D4;border-radius:3px;width:35%;margin-left:20%;"></div>
+              </div>
+              <div style="display:flex;align-items:center;gap:6px;">
+                <span style="font-size:8px;color:#9D97B8;width:40px;flex-shrink:0;">Fase 3</span>
+                <div style="height:10px;background:#8C6FE0;border-radius:3px;width:40%;margin-left:45%;opacity:0.7;"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CARD 4 — wide right (gráficos) with chart SVG from features-8 -->
+      <div class="bento-card" style="border-radius:20px;background:#FFFFFF;border:1px solid #E4DCFA;overflow:hidden;position:relative;transition:box-shadow 0.2s ease,transform 0.2s ease;"
+           onmouseover="this.style.boxShadow='0 8px 32px rgba(61,38,144,0.12)';this.style.transform='translateY(-2px)'"
+           onmouseout="this.style.boxShadow='none';this.style.transform='translateY(0)'">
+        <!-- chart area -->
+        <div style="padding:20px 20px 0 20px;">
+          <svg style="width:100%;display:block;" viewBox="0 0 380 115" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Horizontal grid lines -->
+            <line x1="0" y1="95" x2="380" y2="95" stroke="#E4DCFA" stroke-width="1"/>
+            <line x1="0" y1="70" x2="380" y2="70" stroke="#E4DCFA" stroke-width="1" stroke-dasharray="5 5"/>
+            <line x1="0" y1="45" x2="380" y2="45" stroke="#E4DCFA" stroke-width="1" stroke-dasharray="5 5"/>
+            <line x1="0" y1="20" x2="380" y2="20" stroke="#E4DCFA" stroke-width="1" stroke-dasharray="5 5"/>
+            <!-- Area fill -->
+            <path d="M0 95 C40 90,70 82,110 72 C150 62,180 54,220 44 C255 35,300 26,380 18 L380 95 Z"
+              fill="url(#cg2)"/>
+            <!-- Smooth upward line -->
+            <path d="M0 95 C40 90,70 82,110 72 C150 62,180 54,220 44 C255 35,300 26,380 18"
+              stroke="#3D2690" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <!-- Data dots -->
+            <circle cx="110" cy="72" r="3.5" fill="#3D2690"/>
+            <circle cx="220" cy="44" r="3.5" fill="#3D2690"/>
+            <circle cx="380" cy="18" r="3.5" fill="#3D2690"/>
+            <defs>
+              <linearGradient id="cg2" x1="0" y1="0" x2="0" y2="115" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#3D2690" stop-opacity="0.14"/>
+                <stop offset="1" stop-color="#3D2690" stop-opacity="0.01"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <div style="padding:16px 24px 24px;">
+          <h3 style="font-size:16px;font-weight:800;color:#1A0F42;font-family:'Fira Sans',sans-serif;margin-bottom:6px;">Interpretar gráficos e tomar decisões com dados reais</h3>
+          <p style="font-size:13px;color:#5E5880;line-height:1.65;font-weight:300;">O projeto está no prazo? A equipe está sobrecarregada? Quem precisa de suporte? — respondido em segundos.</p>
+        </div>
+      </div>
+
+      <!-- CARD 5 — Planner Premium (dark accent) -->
+      <div class="bento-card" style="border-radius:20px;background:#2D1B6B;padding:28px;overflow:hidden;position:relative;transition:box-shadow 0.2s ease,transform 0.2s ease;"
+           onmouseover="this.style.boxShadow='0 8px 32px rgba(61,38,144,0.35)';this.style.transform='translateY(-2px)'"
+           onmouseout="this.style.boxShadow='none';this.style.transform='translateY(0)'">
+        <div style="position:absolute;top:-30px;right:-30px;width:120px;height:120px;border-radius:50%;background:rgba(107,70,212,0.3);pointer-events:none;"></div>
+        <div style="position:relative;display:flex;align-items:center;justify-content:center;width:44px;height:44px;background:rgba(255,255,255,0.1);border-radius:12px;margin-bottom:16px;">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#C8BAEF" stroke-width="1.5"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+        </div>
+        <h3 style="font-size:16px;font-weight:800;color:#FFFFFF;font-family:'Fira Sans',sans-serif;margin-bottom:8px;">Trabalhar com o Planner Premium como consultor de projetos</h3>
+        <p style="font-size:13px;color:rgba(255,255,255,0.6);line-height:1.65;font-weight:300;">Portfólios, metas mensuráveis, templates avançados e relatórios gerenciais que impressionam.</p>
+      </div>
+
+      <!-- CARD 6 — Copilot IA -->
+      <div class="bento-card" style="border-radius:20px;background:#FFFFFF;border:1px solid #E4DCFA;padding:28px;overflow:hidden;position:relative;transition:box-shadow 0.2s ease,transform 0.2s ease;"
+           onmouseover="this.style.boxShadow='0 8px 32px rgba(61,38,144,0.12)';this.style.transform='translateY(-2px)'"
+           onmouseout="this.style.boxShadow='none';this.style.transform='translateY(0)'">
+        <div style="background:#F3F0FD;border-radius:12px;padding:12px;margin-bottom:16px;">
+          <div style="display:flex;align-items:flex-start;gap:8px;margin-bottom:8px;">
+            <div style="width:22px;height:22px;border-radius:6px;background:#3D2690;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 1 7.92 7.503 7.5 7.5 0 0 1-7.313 7.5c-.393.005-.787.005-1.2.005"/><path d="m8 12 2 2 4-4"/></svg>
+            </div>
+            <p style="font-size:10px;color:#1A0F42;font-weight:500;line-height:1.5;">"Crie um plano de auditoria interna com 5 fases e metas mensuráveis"</p>
+          </div>
+          <div style="display:flex;align-items:flex-start;gap:8px;">
+            <div style="width:22px;height:22px;border-radius:6px;background:#8C6FE0;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3"/></svg>
+            </div>
+            <p style="font-size:10px;color:#5E5880;font-weight:300;line-height:1.5;">Plano criado: 5 fases, 18 tarefas, 3 riscos identificados ✓</p>
+          </div>
+        </div>
+        <h3 style="font-size:16px;font-weight:800;color:#1A0F42;font-family:'Fira Sans',sans-serif;margin-bottom:6px;">Usar o Copilot para acelerar projetos com IA</h3>
+        <p style="font-size:13px;color:#5E5880;line-height:1.65;font-weight:300;">Estruturas de projeto, metas e riscos — gerados por IA direto no Planner.</p>
+      </div>
+
+      <!-- CARD 7 — Scrum -->
+      <div class="bento-card" style="border-radius:20px;background:#FFFFFF;border:1px solid #E4DCFA;padding:28px;overflow:hidden;position:relative;transition:box-shadow 0.2s ease,transform 0.2s ease;"
+           onmouseover="this.style.boxShadow='0 8px 32px rgba(61,38,144,0.12)';this.style.transform='translateY(-2px)'"
+           onmouseout="this.style.boxShadow='none';this.style.transform='translateY(0)'">
+        <!-- Sprint mini visual -->
+        <div style="display:flex;gap:8px;margin-bottom:16px;">
+          <div style="flex:1;background:#1A0F42;border-radius:8px;padding:10px;text-align:center;">
+            <div style="font-size:9px;font-weight:700;color:#8C6FE0;letter-spacing:0.05em;margin-bottom:4px;">BACKLOG</div>
+            <div style="font-size:18px;font-weight:800;color:#FFFFFF;font-family:'Fira Sans',sans-serif;">12</div>
+            <div style="font-size:8px;color:rgba(255,255,255,0.4);">itens</div>
+          </div>
+          <div style="flex:1;background:#3D2690;border-radius:8px;padding:10px;text-align:center;">
+            <div style="font-size:9px;font-weight:700;color:#C8BAEF;letter-spacing:0.05em;margin-bottom:4px;">SPRINT 2</div>
+            <div style="font-size:18px;font-weight:800;color:#FFFFFF;font-family:'Fira Sans',sans-serif;">5</div>
+            <div style="font-size:8px;color:rgba(255,255,255,0.5);">em curso</div>
+          </div>
+          <div style="flex:1;background:#F3F0FD;border-radius:8px;padding:10px;text-align:center;">
+            <div style="font-size:9px;font-weight:700;color:#5535B8;letter-spacing:0.05em;margin-bottom:4px;">ENTREGUE</div>
+            <div style="font-size:18px;font-weight:800;color:#3D2690;font-family:'Fira Sans',sans-serif;">8</div>
+            <div style="font-size:8px;color:#9D97B8;">tarefas</div>
+          </div>
+        </div>
+        <h3 style="font-size:16px;font-weight:800;color:#1A0F42;font-family:'Fira Sans',sans-serif;margin-bottom:6px;">Aplicar metodologia ágil com Scrum e Sprints</h3>
+        <p style="font-size:13px;color:#5E5880;line-height:1.65;font-weight:300;">Sprints e backlog para entregas com mais velocidade, previsibilidade e menos estresse.</p>
+      </div>
+
+      <!-- CARD 8 — Integrações Teams/Outlook (wide) -->
+      <div class="bento-card" style="border-radius:20px;background:#FFFFFF;border:1px solid #E4DCFA;padding:28px;overflow:hidden;position:relative;transition:box-shadow 0.2s ease,transform 0.2s ease;"
+           onmouseover="this.style.boxShadow='0 8px 32px rgba(61,38,144,0.12)';this.style.transform='translateY(-2px)'"
+           onmouseout="this.style.boxShadow='none';this.style.transform='translateY(0)'">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:center;">
+          <div>
+            <h3 style="font-size:16px;font-weight:800;color:#1A0F42;font-family:'Fira Sans',sans-serif;margin-bottom:8px;">Integrar o Planner ao Teams e ao Outlook na prática</h3>
+            <p style="font-size:13px;color:#5E5880;line-height:1.65;font-weight:300;">Elimine o retrabalho de informações espalhadas entre ferramentas diferentes.</p>
+          </div>
+          <!-- connection visual -->
+          <div style="display:flex;align-items:center;justify-content:center;gap:8px;">
+            <div style="background:#F3F0FD;border-radius:10px;padding:10px 14px;text-align:center;">
+              <div style="font-size:9px;font-weight:700;color:#5535B8;margin-bottom:2px;">TEAMS</div>
+              <div style="width:24px;height:24px;background:#3D2690;border-radius:6px;margin:0 auto;display:flex;align-items:center;justify-content:center;">
+                <img src="logos/teams_icon.png" width="14" height="14" style="object-fit:contain;filter:brightness(0) invert(1);" alt="Teams">
+              </div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:3px;align-items:center;">
+              <div style="width:30px;height:2px;background:#3D2690;border-radius:1px;"></div>
+              <div style="width:20px;height:2px;background:#8C6FE0;border-radius:1px;"></div>
+              <div style="width:30px;height:2px;background:#3D2690;border-radius:1px;"></div>
+            </div>
+            <div style="background:#F3F0FD;border-radius:10px;padding:10px 10px;text-align:center;">
+              <div style="font-size:9px;font-weight:700;color:#5535B8;margin-bottom:2px;">PLANNER</div>
+              <div style="width:24px;height:24px;background:#5535B8;border-radius:6px;margin:0 auto;display:flex;align-items:center;justify-content:center;">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+              </div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:3px;align-items:center;">
+              <div style="width:30px;height:2px;background:#3D2690;border-radius:1px;"></div>
+              <div style="width:20px;height:2px;background:#8C6FE0;border-radius:1px;"></div>
+              <div style="width:30px;height:2px;background:#3D2690;border-radius:1px;"></div>
+            </div>
+            <div style="background:#F3F0FD;border-radius:10px;padding:10px 10px;text-align:center;">
+              <div style="font-size:9px;font-weight:700;color:#5535B8;margin-bottom:2px;">OUTLOOK</div>
+              <div style="width:24px;height:24px;background:#6B46D4;border-radius:6px;margin:0 auto;display:flex;align-items:center;justify-content:center;">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CARD 9 — Projeto real (full width, dark) -->
+      <div class="bento-card" style="border-radius:20px;background:#1A0F42;padding:32px;overflow:hidden;position:relative;transition:box-shadow 0.2s ease,transform 0.2s ease;"
+           onmouseover="this.style.boxShadow='0 8px 32px rgba(26,15,66,0.4)';this.style.transform='translateY(-2px)'"
+           onmouseout="this.style.boxShadow='none';this.style.transform='translateY(0)'">
+        <div style="position:absolute;bottom:-40px;right:-40px;width:160px;height:160px;border-radius:50%;background:rgba(107,70,212,0.25);pointer-events:none;"></div>
+        <div style="position:absolute;top:-20px;left:40%;width:100px;height:100px;border-radius:50%;background:rgba(85,53,184,0.15);pointer-events:none;"></div>
+        <div style="display:flex;align-items:flex-start;gap:20px;position:relative;">
+          <div style="flex:1;">
+            <div style="display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,0.08);border-radius:20px;padding:4px 12px;margin-bottom:16px;">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#C8BAEF" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <span style="font-size:11px;font-weight:600;color:#C8BAEF;">Estudo de Caso Real</span>
+            </div>
+            <h3 style="font-size:1.2rem;font-weight:800;color:#FFFFFF;font-family:'Fira Sans',sans-serif;margin-bottom:8px;letter-spacing:-0.02em;">Conduzir um projeto real do início ao fim</h3>
+            <p style="font-size:13px;color:rgba(255,255,255,0.6);line-height:1.7;font-weight:300;max-width:480px;">Aplicando tudo em um estudo de caso completo de auditoria interna — do zero à entrega. É onde a teoria vira prática de verdade.</p>
+          </div>
+          <!-- progress steps -->
+          <div style="flex-shrink:0;display:none;" class="md-show">
+            <div style="display:flex;flex-direction:column;gap:8px;">
+              <div style="display:flex;align-items:center;gap:8px;"><div style="width:20px;height:20px;border-radius:50%;background:#3D2690;display:flex;align-items:center;justify-content:center;flex-shrink:0;"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div><span style="font-size:11px;color:rgba(255,255,255,0.6);">Estruturar o plano</span></div>
+              <div style="display:flex;align-items:center;gap:8px;"><div style="width:20px;height:20px;border-radius:50%;background:#3D2690;display:flex;align-items:center;justify-content:center;flex-shrink:0;"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div><span style="font-size:11px;color:rgba(255,255,255,0.6);">Distribuir tarefas</span></div>
+              <div style="display:flex;align-items:center;gap:8px;"><div style="width:20px;height:20px;border-radius:50%;background:#5535B8;display:flex;align-items:center;justify-content:center;flex-shrink:0;"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div><span style="font-size:11px;color:rgba(255,255,255,0.6);">Acompanhar progresso</span></div>
+              <div style="display:flex;align-items:center;gap:8px;"><div style="width:20px;height:20px;border-radius:50%;background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.2);flex-shrink:0;"></div><span style="font-size:11px;color:rgba(255,255,255,0.35);">Entregar o projeto</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /bento grid -->
+
+  </div>
+</section>
+
+<script>
+(function(){
+  var cards = document.querySelectorAll('.bento-card');
+  cards.forEach(function(card, i) {
+    card.style.opacity = '0';
+    card.style.transform = 'translateY(28px)';
+    card.style.transition = 'opacity 0.55s ease ' + (i * 0.07) + 's, transform 0.55s ease ' + (i * 0.07) + 's';
+  });
+  var obs = new IntersectionObserver(function(entries) {
+    entries.forEach(function(entry) {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0)';
+        obs.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  cards.forEach(function(card) { obs.observe(card); });
+})();
+</script>
+
+<style>
+/* Bento grid: all cards full-width by default (mobile) */
+.bento-card { grid-column: span 6; }
+
+/* ≥1024px: bento layout via nth-child */
+@media(min-width:1024px){
+  /* Row 1: stat[2] + kanban[2] + checklist[2] */
+  .bento-grid > .bento-card:nth-child(1) { grid-column: span 2; }
+  .bento-grid > .bento-card:nth-child(2) { grid-column: span 2; }
+  .bento-grid > .bento-card:nth-child(3) { grid-column: span 2; }
+  /* Row 2: prazos[3] + graficos[3] */
+  .bento-grid > .bento-card:nth-child(4) { grid-column: span 3; }
+  .bento-grid > .bento-card:nth-child(5) { grid-column: span 3; }
+  /* Row 3: premium[2] + copilot[2] + scrum[2] */
+  .bento-grid > .bento-card:nth-child(6) { grid-column: span 2; }
+  .bento-grid > .bento-card:nth-child(7) { grid-column: span 2; }
+  .bento-grid > .bento-card:nth-child(8) { grid-column: span 2; }
+  /* Row 4: integracoes[3] + projeto[3] */
+  .bento-grid > .bento-card:nth-child(9)  { grid-column: span 3; }
+  .bento-grid > .bento-card:nth-child(10) { grid-column: span 3; }
+}
+</style>
+
+
+<!-- ════════════════════════════════════════════
+     SQUADHUB
+════════════════════════════════════════════ -->
+<section id="squadhub" class="py-24 px-6 relative overflow-hidden" style="background:#FFFFFF;">
+
+  <div class="relative z-10 max-w-6xl mx-auto">
+
+    <!-- Header -->
+    <div class="mb-14">
+      <p class="tag-label mb-5">SquadHub</p>
+      <h2 style="font-size:clamp(1.8rem,3.5vw,2.6rem); line-height:1.2; letter-spacing:-0.02em; color:#1A0F42; max-width:640px;">
+        A formação vem de quem coloca o Planner para funcionar de verdade nas empresas
+      </h2>
+    </div>
+
+    <!-- Stats layout: description + 2-col numbers | blockquote + differentials -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-12 lg:gap-20">
+
+      <!-- Left col: description + 2×2 stat grid -->
+      <div>
+        <p style="font-size:15px; color:#5E5880; line-height:1.75; font-weight:300; margin-bottom:12px;">
+          A <strong style="color:#1A0F42;font-weight:700;">SquadHub</strong> é especialista em Microsoft 365 e em fazer empresas extraírem o máximo das ferramentas que já utilizam.
+        </p>
+        <p style="font-size:15px; color:#5E5880; line-height:1.75; font-weight:300;">
+          Somos um time de especialistas que, todos os dias, implementa ferramentas como o Planner dentro de operações reais, com times reais, resolvendo problemas reais de gestão.
+        </p>
+        <!-- 2×2 stat grid -->
+        <div style="margin-top:36px; display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+          <div style="padding:24px 20px;">
+            <div style="font-size:clamp(2rem,4vw,2.8rem);font-weight:800;font-family:'Fira Sans',sans-serif;letter-spacing:-0.03em;background:linear-gradient(135deg,#1A0F42 0%,#5535B8 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">+30.000</div>
+            <p style="font-size:13px;color:#9D97B8;margin-top:4px;font-weight:300;line-height:1.4;">alunos formados</p>
+          </div>
+          <div style="padding:24px 20px;">
+            <div style="font-size:clamp(2rem,4vw,2.8rem);font-weight:800;font-family:'Fira Sans',sans-serif;letter-spacing:-0.03em;background:linear-gradient(135deg,#1A0F42 0%,#5535B8 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">+250</div>
+            <p style="font-size:13px;color:#9D97B8;margin-top:4px;font-weight:300;line-height:1.4;">projetos de implementação do Planner em empresas</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right col: highlighted quote + differentials -->
+      <div>
+        <blockquote style="border-left:3px solid #8C6FE0;padding-left:24px;margin-bottom:36px;">
+          <p style="font-size:15px;color:#3D2690;line-height:1.8;font-weight:300;font-style:italic;">
+            "Especialização exclusiva no ecossistema <strong style="color:#1A0F42;font-weight:600;font-style:normal;">Microsoft 365</strong> — cada aula é construída com base em implementações reais, não em tutoriais."
+          </p>
+          <cite style="display:block;margin-top:14px;font-size:13px;color:#8C6FE0;font-weight:600;font-style:normal;letter-spacing:0.04em;">EQUIPE SQUADHUB</cite>
+        </blockquote>
+
+        <!-- 3 differentials compact -->
+        <div style="display:flex;flex-direction:column;gap:20px;">
+          <div style="display:flex;gap:14px;align-items:flex-start;">
+            <div style="width:3px;height:40px;background:#8C6FE0;border-radius:2px;flex-shrink:0;margin-top:2px;"></div>
+            <div>
+              <h3 style="font-size:14px;font-weight:700;color:#1A0F42;margin-bottom:4px;">Conteúdo criado por quem implementa, não por quem só ensina</h3>
+              <p style="font-size:13px;color:#9D97B8;line-height:1.6;font-weight:300;">Casos reais de consultoria — situações que nossos especialistas já viveram.</p>
+            </div>
+          </div>
+          <div style="display:flex;gap:14px;align-items:flex-start;">
+            <div style="width:3px;height:40px;background:#8C6FE0;border-radius:2px;flex-shrink:0;margin-top:2px;"></div>
+            <div>
+              <h3 style="font-size:14px;font-weight:700;color:#1A0F42;margin-bottom:4px;">Atualização constante</h3>
+              <p style="font-size:13px;color:#9D97B8;line-height:1.6;font-weight:300;">O Planner de hoje, não o de dois anos atrás.</p>
+            </div>
+          </div>
+          <div style="display:flex;gap:14px;align-items:flex-start;">
+            <div style="width:3px;height:40px;background:#8C6FE0;border-radius:2px;flex-shrink:0;margin-top:2px;"></div>
+            <div>
+              <h3 style="font-size:14px;font-weight:700;color:#1A0F42;margin-bottom:4px;">Suporte com especialistas</h3>
+              <p style="font-size:13px;color:#9D97B8;line-height:1.6;font-weight:300;">Respostas com profundidade — não respostas genéricas.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <hr style="border:none;border-top:1px solid #E8E6F0;margin:56px 0;" />
+
+    <!-- Client logo grid -->
+    <div>
+      <p style="font-size:12px;font-weight:600;letter-spacing:0.1em;color:#C8BAEF;text-transform:uppercase;text-align:center;margin-bottom:40px;">Empresas que já confiam na SquadHub</p>
+      <div class="squad-logos">
+        <div class="squad-logo-item"><img src="logos/Cinesystem.png" alt="Cinesystem" /></div>
+        <div class="squad-logo-item"><img src="logos/Giraffas.png" alt="Giraffas" /></div>
+        <div class="squad-logo-item"><img src="logos/itau.png" alt="Itaú" /></div>
+        <div class="squad-logo-item"><img src="logos/MrCat.png" alt="Mr. Cat" /></div>
+        <div class="squad-logo-item"><img src="logos/Salonline.png" alt="Salon Line" /></div>
+        <div class="squad-logo-item"><img src="logos/Skelt.png" alt="Skelt" /></div>
+        <div class="squad-logo-item"><img src="logos/Vivo.png" alt="Vivo" /></div>
+        <div class="squad-logo-item"><img src="logos/XP.png" alt="XP" /></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<style>
+@keyframes logoFadeIn {
+  from { opacity: 0; filter: blur(8px); transform: translateY(8px); }
+  to   { opacity: 1; filter: blur(0);   transform: translateY(0); }
+}
+.squad-logos {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px 32px;
+  max-width: 780px;
+  margin: 0 auto;
+  align-items: center;
+}
+.squad-logo-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  border-radius: 12px;
+  opacity: 0;
+  animation: logoFadeIn 0.6s ease forwards;
+}
+.squad-logo-item:nth-child(1) { animation-delay: 0.05s; }
+.squad-logo-item:nth-child(2) { animation-delay: 0.10s; }
+.squad-logo-item:nth-child(3) { animation-delay: 0.15s; }
+.squad-logo-item:nth-child(4) { animation-delay: 0.20s; }
+.squad-logo-item:nth-child(5) { animation-delay: 0.25s; }
+.squad-logo-item:nth-child(6) { animation-delay: 0.30s; }
+.squad-logo-item:nth-child(7) { animation-delay: 0.35s; }
+.squad-logo-item:nth-child(8) { animation-delay: 0.40s; }
+.squad-logo-item img {
+  height: 44px;
+  width: auto;
+  max-width: 100%;
+  opacity: 0.6;
+  transition: opacity 0.25s ease;
+  object-fit: contain;
+}
+/* Logos with lots of internal whitespace need more height to appear visually equal */
+.squad-logo-item:nth-child(1) img { height: 110px; } /* Cinesystem — text+tagline, 1080x1080 with ~30% fill */
+.squad-logo-item:nth-child(5) img { height: 110px; } /* Salonline — text, 1080x1080 with ~25% fill */
+.squad-logo-item:nth-child(6) img { height: 56px; }  /* Skelt */
+.squad-logo-item:nth-child(7) img { height: 52px; }  /* Vivo */
+.squad-logo-item:nth-child(4) img { height: 52px; }  /* Mr Cat */
+.squad-logo-item:hover img {
+  opacity: 0.9;
+}
+@media (max-width: 640px) {
+  .squad-logos { grid-template-columns: repeat(2, 1fr); }
+}
+</style>
+
+
+<!-- ════════════════════════════════════════════
+     A FORMAÇÃO
+════════════════════════════════════════════ -->
+<section id="formacao" class="py-24 px-6" style="background:#1A0F42; position:relative; overflow:hidden;">
+  <div class="noise-overlay"></div>
+  <div class="radial-glow" style="width:400px;height:400px;bottom:-60px;left:-60px;background:rgba(61,38,144,0.4);z-index:0;"></div>
+
+  <div class="relative z-10 max-w-6xl mx-auto">
+    <div class="mb-14 text-center">
+      <p class="tag-label mb-4" style="color:#8C6FE0;">Conteúdo</p>
+      <h2 style="font-size:clamp(1.8rem,4vw,2.8rem); line-height:1.2; letter-spacing:-0.02em; color:#FFFFFF; max-width:700px; margin:0 auto;">
+        Uma formação completa, do básico ao avançado — atualizada para o Planner de hoje
+      </h2>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+
+      <div class="content-card">
+        <p class="tag-label mb-3" style="color:#8C6FE0;">Módulo 01</p>
+        <h3 style="font-size:17px;font-weight:800;color:#FFFFFF;margin-bottom:10px;">Fundamentos que funcionam</h3>
+        <p style="font-size:13px;color:rgba(255,255,255,0.55);line-height:1.65;font-weight:300;">Cria e configura planos do jeito certo desde o início. Aprende o que o Planner realmente é, como os quadros Kanban funcionam por dentro e como estruturar tarefas que o time vai realmente usar.</p>
+      </div>
+
+      <div class="content-card">
+        <p class="tag-label mb-3" style="color:#8C6FE0;">Módulo 02</p>
+        <h3 style="font-size:17px;font-weight:800;color:#FFFFFF;margin-bottom:10px;">Visualizações profissionais</h3>
+        <p style="font-size:13px;color:rgba(255,255,255,0.55);line-height:1.65;font-weight:300;">Domina todas as visualizações: Kanban, Lista, Calendário, Gráficos e Linha do Tempo. Aprende a usar filtros e agrupamentos para enxergar exatamente o que precisa — sem ruído.</p>
+      </div>
+
+      <div class="content-card" style="border-color:rgba(140,111,224,0.3);">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:12px;">
+          <p class="tag-label" style="color:#8C6FE0;margin:0;">Módulo 03</p>
+          <span style="background:#3D2690;color:#C8BAEF;font-size:10px;font-weight:800;letter-spacing:0.1em;padding:2px 8px;border-radius:999px;font-family:'Fira Sans',sans-serif;">PREMIUM</span>
+        </div>
+        <h3 style="font-size:17px;font-weight:800;color:#FFFFFF;margin-bottom:10px;">Planner Premium — o nível que poucos chegam</h3>
+        <p style="font-size:13px;color:rgba(255,255,255,0.55);line-height:1.65;font-weight:300;">Desvenda as funcionalidades avançadas: campos personalizados, portfólios de projetos, metas e objetivos, templates premium, visualizações avançadas e gestão ágil com Sprints e Backlog.</p>
+      </div>
+
+      <div class="content-card" style="border-color:rgba(140,111,224,0.3);">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:12px;">
+          <p class="tag-label" style="color:#8C6FE0;margin:0;">Módulo 04</p>
+          <span style="background:#3D2690;color:#C8BAEF;font-size:10px;font-weight:800;letter-spacing:0.1em;padding:2px 8px;border-radius:999px;font-family:'Fira Sans',sans-serif;">IA</span>
+        </div>
+        <h3 style="font-size:17px;font-weight:800;color:#FFFFFF;margin-bottom:10px;">Copilot no Planner — gestão com IA</h3>
+        <p style="font-size:13px;color:rgba(255,255,255,0.55);line-height:1.65;font-weight:300;">Usa inteligência artificial para criar projetos, definir metas mensuráveis e manter a equipe focada nas prioridades certas.</p>
+      </div>
+
+      <div class="content-card">
+        <p class="tag-label mb-3" style="color:#8C6FE0;">Módulo 05</p>
+        <h3 style="font-size:17px;font-weight:800;color:#FFFFFF;margin-bottom:10px;">Estudo de Caso Real — Auditoria Interna</h3>
+        <p style="font-size:13px;color:rgba(255,255,255,0.55);line-height:1.65;font-weight:300;">Aplica tudo em um projeto real completo: cria o quadro, personaliza as tarefas, treina a equipe e conduz do início ao fim.</p>
+      </div>
+
+      <div class="content-card">
+        <p class="tag-label mb-3" style="color:#8C6FE0;">Módulo 06</p>
+        <h3 style="font-size:17px;font-weight:800;color:#FFFFFF;margin-bottom:10px;">Integrações com Ecossistema M365</h3>
+        <p style="font-size:13px;color:rgba(255,255,255,0.55);line-height:1.65;font-weight:300;">Conecta o Planner ao Teams e ao Outlook. Fluxos que economizam tempo e eliminam o retrabalho de informações duplicadas.</p>
+      </div>
+
+      <!-- Bônus -->
+      <div class="content-card md:col-span-2 lg:col-span-3" style="border-color:rgba(200,186,239,0.3);background:rgba(61,38,144,0.2);">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:12px;">
+          <p class="tag-label" style="color:#C8BAEF;margin:0;">Bônus exclusivo</p>
+          <span style="background:#C8BAEF;color:#1A0F42;font-size:10px;font-weight:800;letter-spacing:0.1em;padding:2px 8px;border-radius:999px;font-family:'Fira Sans',sans-serif;">GRÁTIS</span>
+        </div>
+        <h3 style="font-size:17px;font-weight:800;color:#FFFFFF;margin-bottom:10px;">Dominando o Scrum</h3>
+        <p style="font-size:13px;color:rgba(255,255,255,0.6);line-height:1.65;font-weight:300;">Aprende a diferença entre gestão tradicional e ágil, os princípios do Scrum e como aplicar metodologia ágil na prática com o Planner como ferramenta principal.</p>
+      </div>
+    </div>
+
+    <!-- Detail pills -->
+    <div class="flex flex-wrap justify-center gap-4 mt-10">
+      <span style="background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.12);border-radius:999px;padding:8px 18px;font-size:13px;color:rgba(255,255,255,0.65);font-weight:300;">Do básico ao avançado</span>
+      <span style="background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.12);border-radius:999px;padding:8px 18px;font-size:13px;color:rgba(255,255,255,0.65);font-weight:300;">Acesso por 1 ano</span>
+      <span style="background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.12);border-radius:999px;padding:8px 18px;font-size:13px;color:rgba(255,255,255,0.65);font-weight:300;">Certificado de conclusão</span>
+    </div>
+
+    <div class="mt-12 text-center">
+      <a href="#preco" class="btn-primary">→ QUERO GARANTIR MINHA VAGA</a>
+    </div>
+  </div>
+</section>
+
+
+<!-- ════════════════════════════════════════════
+     DEPOIMENTOS
+════════════════════════════════════════════ -->
+<section id="depoimentos" class="py-24 px-6" style="background:#F5F4F8;">
+  <div class="max-w-5xl mx-auto">
+    <div class="mb-14 text-center">
+      <p class="tag-label mb-4">Depoimentos</p>
+      <h2 style="font-size:clamp(1.8rem,4vw,2.8rem); line-height:1.2; letter-spacing:-0.02em; color:#1A0F42;">
+        Mais de 30.000 alunos já transformaram sua forma de trabalhar
+      </h2>
+    </div>
+
+    <!-- Animated testimonials carousel -->
+    <div style="display:grid;grid-template-columns:1fr;gap:40px;align-items:center;" id="testi-grid">
+
+      <!-- Image stack -->
+      <div style="display:flex;justify-content:center;">
+        <div style="position:relative;width:100%;max-width:320px;height:320px;">
+
+          <div class="testi-img-slot" id="testi-img-0" style="z-index:3;">
+            <img src="image_backlog/RodrigoFonseca.png" alt="Rodrigo Fonseca">
+          </div>
+          <div class="testi-img-slot" id="testi-img-1" style="z-index:2;opacity:0.5;transform:scale(0.92) translateY(20px) rotate(4deg);">
+            <img src="image_backlog/CamilaDuarte.png" alt="Camila Duarte">
+          </div>
+          <div class="testi-img-slot" id="testi-img-2" style="z-index:1;opacity:0.4;transform:scale(0.85) translateY(20px) rotate(-5deg);">
+            <img src="image_backlog/FabioMendonca.png" alt="Fábio Mendonça">
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Text + controls -->
+      <div style="display:flex;flex-direction:column;justify-content:center;">
+        <div id="testi-text" class="testi-text-panel">
+          <div style="color:#3D2690;font-size:20px;margin-bottom:16px;">★★★★★</div>
+          <p id="testi-quote" style="font-size:16px;color:#3D2690;line-height:1.75;font-style:italic;font-weight:300;margin-bottom:28px;"></p>
+          <p id="testi-name"  style="font-size:16px;font-weight:700;color:#1A0F42;font-family:'Fira Sans',sans-serif;margin-bottom:4px;"></p>
+          <p id="testi-role"  style="font-size:13px;color:#9D97B8;font-weight:300;"></p>
+        </div>
+
+        <!-- Nav buttons -->
+        <div style="display:flex;gap:12px;margin-top:32px;">
+          <button class="testi-nav-btn" onclick="testiPrev()" aria-label="Anterior">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#3D2690" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+          </button>
+          <button class="testi-nav-btn" onclick="testiNext()" aria-label="Próximo">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#3D2690" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+          </button>
+        </div>
+      </div>
+
+    </div><!-- /testi-grid -->
+
+  </div>
+</section>
+
+<script>
+(function(){
+  var data = [
+    {
+      quote: "Eu tinha o Planner há mais de um ano e usava só o básico. Depois da formação montei um quadro completo para o time de operações — com responsáveis, prazos e status integrados ao Teams. Em duas semanas a equipe parou de me ligar perguntando o andamento das tarefas. Isso sozinho já valeu o investimento.",
+      name: "Rodrigo Fonseca",
+      role: "Coordenador de Operações · Tegma Gestão Logística"
+    },
+    {
+      quote: "O que me surpreendeu foi o módulo de Planner Premium. Eu não fazia ideia que dava para gerenciar portfólio de projetos, definir metas e ainda usar o Copilot para criar a estrutura do plano. Apresentei um relatório gerencial para a diretoria usando só o Planner e recebi elogio do CEO. Recomendo sem hesitar.",
+      name: "Camila Duarte",
+      role: "Analista de Projetos · Engeselt Engenharia"
+    },
+    {
+      quote: "Trabalho em uma construtora onde cada obra é um projeto diferente. Antes eu controlava tudo em planilha do Excel e sempre tinha algo escapando. Com o Planner aprendi a criar um plano por obra, conectar ao Outlook e acompanhar tudo em um calendário unificado. É outro nível de organização.",
+      name: "Fábio Mendonça",
+      role: "Gerente de Obras · RV Construtora"
+    }
+  ];
+  var n = data.length;
+  var active = 0;
+  var animating = false;
+
+  function rotations() { return [0, 4, -5, 6, -3]; }
+
+  function render(dir) {
+    if (animating) return;
+    animating = true;
+
+    // Fade out text
+    var txt = document.getElementById('testi-text');
+    txt.style.opacity = '0';
+    txt.style.transform = dir > 0 ? 'translateY(-16px)' : 'translateY(16px)';
+
+    setTimeout(function(){
+      // Update text
+      var d = data[active];
+      document.getElementById('testi-quote').textContent = '\u201c' + d.quote + '\u201d';
+      document.getElementById('testi-name').textContent  = d.name;
+      document.getElementById('testi-role').textContent  = d.role;
+      txt.style.opacity = '1';
+      txt.style.transform = 'translateY(0)';
+    }, 300);
+
+    // Update image stack
+    var rots = [0, 4, -5, 6, -3];
+    for (var i = 0; i < n; i++) {
+      var offset = ((i - active) % n + n) % n;
+      var el = document.getElementById('testi-img-' + i);
+      if (!el) continue;
+      if (offset === 0) {
+        el.style.zIndex = n + '';
+        el.style.opacity = '1';
+        el.style.transform = 'scale(1) translateY(0) rotate(0deg)';
+      } else if (offset === 1) {
+        el.style.zIndex = (n - 1) + '';
+        el.style.opacity = '0.5';
+        el.style.transform = 'scale(0.92) translateY(20px) rotate(' + rots[1] + 'deg)';
+      } else {
+        el.style.zIndex = (n - offset) + '';
+        el.style.opacity = '0.35';
+        el.style.transform = 'scale(0.85) translateY(20px) rotate(' + rots[Math.min(offset,4)] + 'deg)';
+      }
+    }
+
+    setTimeout(function(){ animating = false; }, 500);
+  }
+
+  window.testiNext = function() {
+    active = (active + 1) % n;
+    render(1);
+  };
+  window.testiPrev = function() {
+    active = (active - 1 + n) % n;
+    render(-1);
+  };
+
+  // Responsive grid
+  function setGrid() {
+    var g = document.getElementById('testi-grid');
+    if (!g) return;
+    if (window.innerWidth >= 768) {
+      g.style.gridTemplateColumns = '1fr 1fr';
+    } else {
+      g.style.gridTemplateColumns = '1fr';
+    }
+  }
+  window.addEventListener('resize', setGrid);
+  setGrid();
+
+  // Autoplay
+  var timer = setInterval(window.testiNext, 5000);
+
+  // Init text
+  render(0);
+  animating = false;
+})();
+</script>
+
+
+<!-- ════════════════════════════════════════════
+     INTEGRAÇÕES
+════════════════════════════════════════════ -->
+<section class="py-24 px-6 section-dark relative overflow-hidden">
+  <div class="noise-overlay"></div>
+  <div class="radial-glow" style="width:450px;height:450px;top:0;left:50%;transform:translateX(-50%);background:rgba(107,70,212,0.25);z-index:0;"></div>
+
+  <div class="relative z-10 max-w-5xl mx-auto text-center">
+    <p class="tag-label mb-5" style="color:#8C6FE0;">Integrações</p>
+    <h2 style="font-size:clamp(1.8rem,4vw,2.8rem); line-height:1.2; letter-spacing:-0.02em; color:#FFFFFF; max-width:700px; margin:0 auto 16px;">
+      O Planner não trabalha sozinho. Ele multiplica tudo ao redor dele.
+    </h2>
+    <p style="font-size:15px;color:rgba(255,255,255,0.55);max-width:560px;margin:0 auto 16px;font-weight:300;line-height:1.7;">
+      Integre o Planner ao Microsoft 365 e veja as informações fluírem entre as ferramentas — sem copiar e colar, sem retrabalho, sem nada se perdendo no caminho.
+    </p>
+  </div>
+
+  <div class="relative z-10 max-w-5xl mx-auto mt-12 grid grid-cols-1 md:grid-cols-3 gap-5">
+    <div class="integration-pill text-center">
+      <div style="width:52px;height:52px;background:rgba(255,255,255,0.08);border-radius:14px;display:flex;align-items:center;justify-content:center;margin:0 auto 16px;">
+        <img src="logos/teams_icon.png" width="28" height="28" style="object-fit:contain;filter:brightness(0) invert(1);opacity:0.85;" alt="Teams">
+      </div>
+      <h3 style="font-size:16px;font-weight:800;color:#FFFFFF;margin-bottom:10px;">Planner + Microsoft Teams</h3>
+      <p style="font-size:13px;color:rgba(255,255,255,0.5);line-height:1.65;font-weight:300;">Gerencie tarefas sem sair das conversas. Crie e atualize planos direto nas reuniões, adicione o Planner como aba em qualquer canal.</p>
+    </div>
+
+    <div class="integration-pill text-center">
+      <div style="width:52px;height:52px;background:rgba(255,255,255,0.08);border-radius:14px;display:flex;align-items:center;justify-content:center;margin:0 auto 16px;">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#C8BAEF" stroke-width="1.5"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+      </div>
+      <h3 style="font-size:16px;font-weight:800;color:#FFFFFF;margin-bottom:10px;">Planner + Outlook</h3>
+      <p style="font-size:13px;color:rgba(255,255,255,0.5);line-height:1.65;font-weight:300;">Transforme e-mails em tarefas em segundos. Nunca mais perca um compromisso enterrado numa thread de e-mail.</p>
+    </div>
+
+    <div class="integration-pill text-center">
+      <div style="width:52px;height:52px;background:rgba(255,255,255,0.08);border-radius:14px;display:flex;align-items:center;justify-content:center;margin:0 auto 16px;">
+        <img src="logos/copilot_icon.png" width="28" height="28" style="object-fit:contain;filter:brightness(0) invert(1);opacity:0.85;" alt="Copilot">
+      </div>
+      <h3 style="font-size:16px;font-weight:800;color:#FFFFFF;margin-bottom:10px;">Planner + Copilot</h3>
+      <p style="font-size:13px;color:rgba(255,255,255,0.5);line-height:1.65;font-weight:300;">Descreva o projeto em linguagem natural e o Copilot cria a estrutura. Define metas, organiza prioridades e alerta sobre riscos.</p>
+    </div>
+  </div>
+</section>
+
+
+<!-- ════════════════════════════════════════════
+     PREÇO / CTA FINAL
+════════════════════════════════════════════ -->
+<style>
+  .pricing-card {
+    display: flex;
+    flex-direction: column;
+    border: 1px solid #E8E6F0;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 2px 24px rgba(26,15,66,0.08);
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .pricing-card.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .pricing-left {
+    background: #FFFFFF;
+    padding: 40px 40px 36px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .pricing-right {
+    background: #F5F4F8;
+    padding: 40px;
+    border-top: 1px solid #E8E6F0;
+  }
+  .pricing-feature-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px 20px;
+  }
+  .pricing-feature-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .pricing-check {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #3D2690;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 1px;
+  }
+  .pricing-separator { border: none; border-top: 1px solid #E4DCFA; margin: 24px 0; }
+  @media (min-width: 1024px) {
+    .pricing-card { flex-direction: row; }
+    .pricing-left { width: 40%; padding: 48px; }
+    .pricing-right { width: 60%; border-top: none; border-left: 1px solid #E8E6F0; padding: 48px; }
+  }
+  @media (max-width: 480px) {
+    .pricing-feature-list { grid-template-columns: 1fr; }
+    .pricing-left { padding: 32px 24px; }
+    .pricing-right { padding: 32px 24px; }
+  }
+
+  /* Guarantee box */
+  .guarantee-box {
+    width: 100%;
+    margin-top: 16px;
+  }
+  @media (min-width: 1024px) {
+    .pricing-outer { display: flex; flex-direction: column; gap: 16px; }
+    .guarantee-box { margin-top: 0; }
+  }
+</style>
+<section id="preco" class="py-24 px-6" style="background:#FFFFFF;">
+  <div class="max-w-5xl mx-auto">
+
+    <div class="text-center mb-12">
+      <p class="tag-label mb-4">Investimento</p>
+      <h2 style="font-size:clamp(1.6rem,3.5vw,2.4rem);line-height:1.2;letter-spacing:-0.02em;color:#1A0F42;">
+        Tudo que você precisa para dominar o Planner — de uma vez por todas
+      </h2>
+    </div>
+
+    <!-- Pricing card + guarantee wrapper -->
+    <div class="pricing-outer">
+    <div class="pricing-card" id="pricing-card">
+
+      <!-- Left: title + price + CTA -->
+      <div class="pricing-left">
+        <div>
+          <h3 style="font-size:24px;font-weight:800;color:#1A0F42;font-family:'Fira Sans',sans-serif;line-height:1.2;margin-bottom:8px;">Formação Microsoft Planner</h3>
+          <p style="font-size:14px;color:#9D97B8;font-weight:300;line-height:1.6;">Acesso completo a todos os módulos, bônus e suporte especializado.</p>
+
+          <div style="margin-top:32px;">
+            <div style="display:flex;align-items:baseline;gap:10px;">
+              <span style="font-size:3.2rem;font-weight:800;color:#1A0F42;font-family:'Fira Sans',sans-serif;line-height:1;">R$ 397</span>
+              <span class="price-old" style="font-size:18px;">R$ 697</span>
+            </div>
+            <p style="font-size:13px;color:#9D97B8;margin-top:6px;font-weight:300;">pagamento único · ou <strong style="color:#5E5880;font-weight:600;">12x de R$ 41,06</strong></p>
+          </div>
+        </div>
+
+        <div style="margin-top:36px;">
+          <a href="https://chk.eduzz.com/R9JJOZN69X" target="_blank" rel="noopener" class="btn-primary" style="display:block;text-align:center;width:100%;padding:16px;font-size:13px;">
+            → QUERO ME INSCREVER AGORA
+          </a>
+          <p style="font-size:11px;color:#B8B3CF;margin-top:12px;text-align:center;font-weight:300;">
+            Compra 100% segura · Garantia de 7 dias · Acesso imediato
+          </p>
+        </div>
+      </div>
+
+      <!-- Right: feature groups -->
+      <div class="pricing-right">
+
+        <h4 style="font-size:13px;font-weight:700;color:#3D2690;letter-spacing:0.06em;text-transform:uppercase;margin-bottom:16px;">O que está incluído</h4>
+        <ul class="pricing-feature-list">
+          <li class="pricing-feature-item">
+            <div class="pricing-check"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3.5"><polyline points="20 6 9 17 4 12"/></svg></div>
+            <span style="font-size:13px;color:#1A0F42;font-weight:400;line-height:1.5;">Formação completa do básico ao avançado</span>
+          </li>
+          <li class="pricing-feature-item">
+            <div class="pricing-check"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3.5"><polyline points="20 6 9 17 4 12"/></svg></div>
+            <span style="font-size:13px;color:#1A0F42;font-weight:400;line-height:1.5;">Módulo completo de Copilot com IA</span>
+          </li>
+          <li class="pricing-feature-item">
+            <div class="pricing-check"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3.5"><polyline points="20 6 9 17 4 12"/></svg></div>
+            <span style="font-size:13px;color:#1A0F42;font-weight:400;line-height:1.5;">Estudo de caso real — Auditoria Interna</span>
+          </li>
+          <li class="pricing-feature-item">
+            <div class="pricing-check"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3.5"><polyline points="20 6 9 17 4 12"/></svg></div>
+            <span style="font-size:13px;color:#1A0F42;font-weight:400;line-height:1.5;">Integrações com Teams e Outlook na prática</span>
+          </li>
+        </ul>
+
+        <hr class="pricing-separator">
+
+        <h4 style="font-size:13px;font-weight:700;color:#3D2690;letter-spacing:0.06em;text-transform:uppercase;margin-bottom:16px;">Bônus e Suporte</h4>
+        <ul class="pricing-feature-list">
+          <li class="pricing-feature-item">
+            <div class="pricing-check"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3.5"><polyline points="20 6 9 17 4 12"/></svg></div>
+            <span style="font-size:13px;color:#1A0F42;font-weight:400;line-height:1.5;">Bônus: Dominando o Scrum</span>
+          </li>
+          <li class="pricing-feature-item">
+            <div class="pricing-check"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3.5"><polyline points="20 6 9 17 4 12"/></svg></div>
+            <span style="font-size:13px;color:#1A0F42;font-weight:400;line-height:1.5;">Suporte com especialistas SquadHub</span>
+          </li>
+          <li class="pricing-feature-item">
+            <div class="pricing-check"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3.5"><polyline points="20 6 9 17 4 12"/></svg></div>
+            <span style="font-size:13px;color:#1A0F42;font-weight:400;line-height:1.5;">Certificado de conclusão</span>
+          </li>
+          <li class="pricing-feature-item">
+            <div class="pricing-check"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3.5"><polyline points="20 6 9 17 4 12"/></svg></div>
+            <span style="font-size:13px;color:#1A0F42;font-weight:400;line-height:1.5;">Acesso por 1 ano com conteúdo sempre atualizado</span>
+          </li>
+        </ul>
+
+      </div>
+    </div>
+
+    <!-- Guarantee box (original) -->
+    <div class="guarantee-box" style="background:#FFFFFF;border:1px solid #E8E6F0;border-radius:24px;padding:40px;display:flex;gap:32px;align-items:flex-start;flex-wrap:wrap;box-shadow:0 2px 24px rgba(26,15,66,0.08);">
+
+      <div class="guarantee-ring flex-shrink-0 mx-auto sm:mx-0">
+        <span style="font-family:'Fira Sans',sans-serif;font-weight:800;font-size:2rem;color:#3D2690;">7</span>
+        <span style="font-size:11px;color:#5E5880;font-weight:300;letter-spacing:0.05em;">DIAS</span>
+      </div>
+
+      <div style="flex:1;min-width:180px;">
+        <h3 style="font-size:20px;font-weight:800;color:#1A0F42;margin-bottom:10px;">Garantia Incondicional de 7 Dias</h3>
+        <p style="font-size:13px;color:#5E5880;line-height:1.75;font-weight:300;">
+          Você tem 7 dias para entrar, assistir às aulas, aplicar o que aprendeu e decidir se foi a melhor escolha. Se por qualquer motivo você não gostar, basta enviar um e-mail e devolvemos 100% do seu investimento. Sem burocracia, sem perguntas, sem enrolação.
+        </p>
+        <p style="font-size:13px;color:#3D2690;line-height:1.75;font-weight:700;margin-top:10px;">
+          O risco é zero. O único risco real é ficar mais uma semana sem dominar uma das ferramentas de gestão mais poderosas do mercado.
+        </p>
+      </div>
+    </div>
+
+    </div><!-- /pricing-outer -->
+
+  </div>
+</section>
+<script>
+  (function(){
+    var card = document.getElementById('pricing-card');
+    if (!card) return;
+    var obs = new IntersectionObserver(function(entries){
+      if(entries[0].isIntersecting){ card.classList.add('visible'); obs.disconnect(); }
+    }, { threshold: 0.15 });
+    obs.observe(card);
+  })();
+</script>
+
+
+
+
+<!-- ════════════════════════════════════════════
+     FAQ
+════════════════════════════════════════════ -->
+<section class="py-24 px-6" style="background:#FFFFFF;">
+  <div class="max-w-5xl mx-auto">
+    <div class="faq-grid">
+
+      <!-- Left col — title + contact -->
+      <div class="faq-left-col">
+        <p class="tag-label mb-4">FAQ</p>
+        <h2 style="font-size:clamp(1.8rem,3.5vw,2.6rem);line-height:1.15;letter-spacing:-0.02em;color:#1A0F42;font-family:'Fira Sans',sans-serif;font-weight:700;">Dúvidas<br>frequentes</h2>
+        <p style="font-size:15px;color:#9D97B8;margin-top:16px;line-height:1.6;font-weight:300;">Respostas para as perguntas mais comuns sobre a formação.</p>
+        <p class="faq-desktop-contact" style="font-size:14px;color:#9D97B8;margin-top:32px;font-weight:300;">
+          Ainda tem dúvidas?<br>
+          <a href="https://api.whatsapp.com/send?phone=5541936181387" target="_blank" rel="noopener" style="color:#5535B8;font-weight:600;text-decoration:none;" onmouseover="this.style.textDecoration='underline'" onmouseout="this.style.textDecoration='none'">→ Falar no WhatsApp</a>
+        </p>
+      </div>
+
+      <!-- Right col — accordion -->
+      <div class="faq-right-col">
+        <div style="border:1px solid #E8E6F0;border-radius:16px;padding:4px 32px;box-shadow:0 1px 8px rgba(26,15,66,0.06);">
+
+          <details style="border-bottom:1px dashed #E8E6F0;">
+            <summary style="padding:20px 0;font-size:15px;font-weight:700;color:#1A0F42;font-family:'Fira Sans',sans-serif;display:flex;justify-content:space-between;align-items:center;gap:16px;">
+              Preciso ter experiência prévia com o Planner?
+              <svg class="faq-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5535B8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+            </summary>
+            <div class="faq-content" style="padding-bottom:20px;font-size:14px;color:#5E5880;line-height:1.75;font-weight:300;">
+              Não. A formação começa do zero absoluto. Se você nunca abriu o Planner, vai se sentir em casa desde a primeira aula.
+            </div>
+          </details>
+
+          <details style="border-bottom:1px dashed #E8E6F0;">
+            <summary style="padding:20px 0;font-size:15px;font-weight:700;color:#1A0F42;font-family:'Fira Sans',sans-serif;display:flex;justify-content:space-between;align-items:center;gap:16px;">
+              Funciona para quem tem o Planner gratuito?
+              <svg class="faq-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5535B8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+            </summary>
+            <div class="faq-content" style="padding-bottom:20px;font-size:14px;color:#5E5880;line-height:1.75;font-weight:300;">
+              Sim. A maior parte do conteúdo funciona com o Planner incluso no Microsoft 365. O módulo Premium cobre as funcionalidades adicionais — você aprende tudo e decide o que faz sentido para a sua realidade.
+            </div>
+          </details>
+
+          <details style="border-bottom:1px dashed #E8E6F0;">
+            <summary style="padding:20px 0;font-size:15px;font-weight:700;color:#1A0F42;font-family:'Fira Sans',sans-serif;display:flex;justify-content:space-between;align-items:center;gap:16px;">
+              Por quanto tempo tenho acesso?
+              <svg class="faq-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5535B8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+            </summary>
+            <div class="faq-content" style="padding-bottom:20px;font-size:14px;color:#5E5880;line-height:1.75;font-weight:300;">
+              1 ano a partir da compra. Como o conteúdo é atualizado conforme o Planner evolui, você sempre acessa a versão mais atual.
+            </div>
+          </details>
+
+          <details style="border-bottom:1px dashed #E8E6F0;">
+            <summary style="padding:20px 0;font-size:15px;font-weight:700;color:#1A0F42;font-family:'Fira Sans',sans-serif;display:flex;justify-content:space-between;align-items:center;gap:16px;">
+              Como funciona o pagamento?
+              <svg class="faq-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5535B8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+            </summary>
+            <div class="faq-content" style="padding-bottom:20px;font-size:14px;color:#5E5880;line-height:1.75;font-weight:300;">
+              Cartão de crédito (até 12x), PIX ou boleto. Com cartão e PIX, o acesso é liberado quase imediatamente. Com boleto, em até 1-2 dias úteis após compensação.
+            </div>
+          </details>
+
+          <details style="border-bottom:1px dashed #E8E6F0;">
+            <summary style="padding:20px 0;font-size:15px;font-weight:700;color:#1A0F42;font-family:'Fira Sans',sans-serif;display:flex;justify-content:space-between;align-items:center;gap:16px;">
+              E se eu tiver dúvidas durante o curso?
+              <svg class="faq-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5535B8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+            </summary>
+            <div class="faq-content" style="padding-bottom:20px;font-size:14px;color:#5E5880;line-height:1.75;font-weight:300;">
+              Suporte direto com especialistas SquadHub — dúvidas técnicas, de aplicação ou de como adaptar à sua realidade.
+            </div>
+          </details>
+
+          <details>
+            <summary style="padding:20px 0;font-size:15px;font-weight:700;color:#1A0F42;font-family:'Fira Sans',sans-serif;display:flex;justify-content:space-between;align-items:center;gap:16px;">
+              Posso cancelar se não gostar?
+              <svg class="faq-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5535B8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+            </summary>
+            <div class="faq-content" style="padding-bottom:20px;font-size:14px;color:#5E5880;line-height:1.75;font-weight:300;">
+              Sim. 7 dias corridos após a compra aprovada. Devolvemos 100% sem perguntas.
+            </div>
+          </details>
+
+        </div>
+
+        <!-- Mobile contact link -->
+        <p class="faq-mobile-contact" style="font-size:14px;color:#9D97B8;margin-top:24px;font-weight:300;">
+          Ainda tem dúvidas?
+          <a href="https://api.whatsapp.com/send?phone=5541936181387" target="_blank" rel="noopener" style="color:#5535B8;font-weight:600;text-decoration:none;" onmouseover="this.style.textDecoration='underline'" onmouseout="this.style.textDecoration='none'"> → Falar no WhatsApp</a>
+        </p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ════════════════════════════════════════════
+     FOOTER / CTA FINAL
+════════════════════════════════════════════ -->
+<footer class="py-16 px-6 section-dark relative overflow-hidden" style="background:#1A0F42;">
+  <div class="noise-overlay"></div>
+  <div class="radial-glow" style="width:400px;height:400px;bottom:-100px;right:0;background:rgba(61,38,144,0.5);z-index:0;"></div>
+
+  <div class="relative z-10 max-w-4xl mx-auto text-center">
+    <img src="brand_assets/Logo_SH.png" alt="SquadHub" class="h-8 w-auto mx-auto mb-8" style="opacity:0.85;" />
+    <h2 style="font-size:clamp(1.6rem,4vw,2.6rem);line-height:1.2;letter-spacing:-0.02em;color:#FFFFFF;margin-bottom:16px;">
+      Comece hoje. Domine o Planner. Transforme sua gestão.
+    </h2>
+    <p style="font-size:15px;color:rgba(255,255,255,0.5);margin-bottom:36px;font-weight:300;">
+      Acesso imediato · Garantia de 7 dias · Conteúdo sempre atualizado
+    </p>
+    <a href="#preco" class="btn-primary" style="font-size:15px;padding:18px 40px;">
+      → LIBERAR MEU ACESSO
+    </a>
+
+    <hr class="divider-dark mt-16 mb-8" />
+    <p style="font-size:12px;color:rgba(255,255,255,0.3);font-weight:300;">
+      © 2025 SquadHub. Todos os direitos reservados.
+    </p>
+  </div>
+</footer>
+
+
+<!-- ════════════════════════════════════════════
+     SCRIPTS
+════════════════════════════════════════════ -->
+<script>
+  // Nav scroll behavior
+  const navbar = document.getElementById('navbar')
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 60) {
+      navbar.style.background = 'rgba(26,15,66,0.85)'
+      navbar.style.backdropFilter = 'blur(16px)'
+      navbar.style.borderColor = 'rgba(255,255,255,0.08)'
+    } else {
+      navbar.style.background = 'rgba(26,15,66,0.0)'
+      navbar.style.backdropFilter = 'none'
+      navbar.style.borderColor = 'rgba(255,255,255,0)'
+    }
+  })
+
+  // Mobile menu
+  let menuOpen = false
+  function toggleMenu() {
+    menuOpen = !menuOpen
+    const menu = document.getElementById('mobile-menu')
+    menu.classList.toggle('hidden', !menuOpen)
+    menu.classList.toggle('open', menuOpen)
+  }
+  function closeMenu() {
+    menuOpen = false
+    const menu = document.getElementById('mobile-menu')
+    menu.classList.add('hidden')
+    menu.classList.remove('open')
+  }
+
+  // FAQ icon rotation
+  document.querySelectorAll('details').forEach(d => {
+    d.addEventListener('toggle', function() {
+      const icon = this.querySelector('.faq-icon')
+      icon.textContent = this.open ? '×' : '+'
+    })
+  })
+</script>
+
+</body>
+</html>
